@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon %}
+{% block title %}{{ run.name }}{% endblock %}
+{% block breadcrumbs %}<a href="{{ url_for('experiments.index') }}">Experiments</a><span class="crumb-icon">{{ icon('chevron', 13) }}</span><span aria-current="page">{{ run.name }}</span>{% endblock %}
+{% block top_actions %}<a class="button button--quiet button--small" href="{{ url_for('projects.detail', project_id=run.project_id) }}">Open project {{ icon('arrow', 15) }}</a>{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <div><h1>{{ run.name }}</h1><p>{{ run.model_name }} · {{ run.project.name }} · <time datetime="{{ run.created_at.isoformat() }}">{{ run.created_at | short_date }}</time> {% if run.is_sample %}<span class="sample-tag">Sample</span>{% endif %}</p></div>
+    <div class="actions"><a class="button button--primary" href="{{ url_for('experiments.edit', run_id=run.id) }}">Edit experiment</a></div>
+  </div>
+  <div class="form-stack">
+    <section class="panel form-panel" aria-labelledby="run-results">
+      <h2 id="run-results">Evaluation metrics</h2>
+      <dl class="details-grid">
+        {% for key, label in metrics.items() %}<div><dt>{{ label }}</dt><dd>{{ run.metrics[key] | score(key) }}</dd></div>{% endfor %}
+      </dl>
+      <p class="section-description">A dash indicates an unrecorded value.</p>
+    </section>
+    <section class="panel form-panel" aria-labelledby="run-settings">
+      <h2 id="run-settings">Hyperparameters</h2>
+      <dl class="details-grid">
+        {% for label, value in [('Learning rate', run.learning_rate), ('Batch size', run.batch_size), ('Epochs', run.epochs)] %}
+          <div><dt>{{ label }}</dt><dd>{{ value if value is not none else '—' }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if run.additional_hyperparameters %}<p><code>{{ run.additional_hyperparameters | tojson }}</code></p>{% endif %}
+    </section>
+    <section class="panel form-panel" aria-labelledby="run-notes"><h2 id="run-notes">Notes</h2><p class="run-notes">{{ run.notes or 'No notes recorded.' }}</p></section>
+    <div class="form-actions"><a class="button button--quiet delete-link" href="{{ url_for('experiments.delete', run_id=run.id) }}">Delete experiment</a></div>
+  </div>
+{% endblock %}

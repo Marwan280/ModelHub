@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a problem with ModelHub
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the environment and commands or pages involved. Redact credentials and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Include relevant log excerpts or screenshots if available.
+    validations:
+      required: true

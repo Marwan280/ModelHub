@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state, run_table %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block breadcrumbs %}<a href="{{ url_for('projects.index') }}">Projects</a><span class="crumb-icon">{{ icon('chevron', 13) }}</span><span aria-current="page">{{ project.name }}</span>{% endblock %}
+{% block top_actions %}<a class="button button--secondary button--small" href="{{ url_for('projects.edit', project_id=project.id) }}">Edit project</a>{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <div><h1>{{ project.name }}</h1>{% if project.is_sample %}<span class="sample-tag">Sample</span>{% endif %}{% if project.description %}<p>{{ project.description }}</p>{% endif %}</div>
+    <div class="actions"><a class="button button--secondary" href="{{ url_for('experiments.compare', project=project.id) }}">{{ icon('compare', 17) }} Compare runs</a><a class="button button--primary" href="{{ url_for('experiments.new', project=project.id) }}">{{ icon('plus', 17) }} Add experiment</a></div>
+  </div>
+
+  <section class="panel section-panel" aria-labelledby="runs-heading">
+    <div class="panel-heading"><div><h2 id="runs-heading">Experiment runs</h2><p>{{ runs | length }} {{ 'run' if runs | length == 1 else 'runs' }} in this project.</p></div></div>
+    {% if runs %}{{ run_table(runs) }}
+    {% else %}{{ empty_state('experiments', 'No experiments yet', 'Add a run with a model name and any metrics you recorded.', url_for('experiments.new', project=project.id), 'Add experiment') }}{% endif %}
+  </section>
+{% endblock %}

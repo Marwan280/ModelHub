@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state, run_table %}
+{% block top_actions %}{% if project_rows %}<a class="button button--secondary button--small" href="{{ url_for('experiments.new') }}">{{ icon('plus', 15) }} <span>Log experiment</span></a>{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <div><h1>Overview</h1><p>Welcome to ModelHub. Track projects and see how your recent runs performed.</p></div>
+    <a class="button button--primary" href="{{ url_for('projects.new') }}">{{ icon('plus', 17) }} New project</a>
+  </div>
+
+  {% if has_samples %}<div class="notice demo-notice">{{ icon('info', 17) }}<p>Demonstration projects and runs are marked <strong>Sample</strong>.</p></div>{% endif %}
+
+  <section class="stats" aria-label="Workspace summary">
+    <article class="stat panel">
+      <div class="stat-heading"><h2>Total projects</h2><span class="icon-tile">{{ icon('projects', 18) }}</span></div>
+      <strong class="stat-value">{{ project_rows | length }}</strong>
+      <a class="subtle-link" href="{{ url_for('projects.index') }}">Browse projects {{ icon('arrow', 14) }}</a>
+    </article>
+    <article class="stat panel">
+      <div class="stat-heading"><h2>Experiment runs</h2><span class="icon-tile">{{ icon('experiments', 18) }}</span></div>
+      <strong class="stat-value">{{ run_count }}</strong>
+      <a class="subtle-link" href="{{ url_for('experiments.index') }}">Browse experiments {{ icon('arrow', 14) }}</a>
+    </article>
+    <article class="stat panel">
+      <div class="stat-heading"><h2>Highest recorded F1</h2><span class="icon-tile">{{ icon('trend', 18) }}</span></div>
+      {% if best_run %}
+        <strong class="stat-value stat-value--accent">{{ best_run.metrics.f1 | score }}</strong>
+        <div class="stat-detail"><a class="subtle-link" href="{{ url_for('experiments.detail', run_id=best_run.id) }}">{{ best_run.name }}</a>{% if best_run.is_sample %}<span class="sample-tag">Sample</span>{% endif %}</div>
+        <small class="muted">Within {{ best_run.project.name }}</small>
+      {% else %}<strong class="stat-value">—</strong><span class="muted">{% if runs %}No F1-score in {{ runs[0].project.name }}.{% else %}Add a run with an F1-score.{% endif %}</span>{% endif %}
+    </article>
+  </section>
+
+  <section class="panel section-panel" aria-labelledby="recent-heading">
+    <div class="panel-heading"><div><h2 id="recent-heading">Recent experiments</h2><p>Newest runs across your projects.</p></div>
+      {% if runs %}<a class="button button--secondary" href="{{ url_for('experiments.index') }}">View experiments {{ icon('arrow', 15) }}</a>{% endif %}
+    </div>
+    {% if runs %}{{ run_table(runs, true) }}
+    {% elif project_rows %}{{ empty_state('experiments', 'No experiments yet', 'Log a run to start tracking your model results.', url_for('experiments.new'), 'Add experiment') }}
+    {% else %}{{ empty_state('projects', 'Start with a project', 'Create a project to group related experiment runs.', url_for('projects.new'), 'Create project') }}{% endif %}
+  </section>
+
+  {% if project_rows %}
+    <section class="summary-section" aria-labelledby="project-heading">
+      <div class="summary-heading"><h2 id="project-heading">Projects</h2><a class="subtle-link" href="{{ url_for('projects.index') }}">All projects {{ icon('arrow', 15) }}</a></div>
+      <div class="project-summary">
+        {% for project, count in project_rows[:3] %}
+          <a class="panel project-summary-item" href="{{ url_for('projects.detail', project_id=project.id) }}">
+            <span class="icon-tile">{{ icon('projects', 17) }}</span><span><strong>{{ project.name }}</strong><small>{{ count }} {{ 'run' if count == 1 else 'runs' }}{% if project.is_sample %} · Sample{% endif %}</small></span>{{ icon('chevron', 16) }}
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

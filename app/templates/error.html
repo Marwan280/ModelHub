@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import empty_state %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">{{ title }}</span>{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><h1>{{ title }}</h1><p>{{ message }}</p></div></div>
+  <a class="button button--secondary" href="{{ url_for('dashboard.index') }}">Back to overview</a>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state %}
+{% block title %}Artifacts{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">Artifacts</span>{% endblock %}
+
+{% block content %}
+  <div class="page-heading"><div><h1>Artifacts</h1><p>View the file categories planned for datasets, trained models and run results.</p></div></div>
+
+  <div class="notice demo-notice">{{ icon('lock', 17) }}<p><strong>Storage integration planned.</strong> Uploads and downloads will be available when file storage is connected.</p></div>
+
+  <section class="panel section-panel" aria-labelledby="files-heading">
+    <div class="panel-heading"><div><h2 id="files-heading">File library</h2><p>Browse artifact categories.</p></div></div>
+    <nav class="tabs" aria-label="Artifact categories">
+      <a href="{{ url_for('dashboard.artifacts') }}" {% if category == 'all' %}aria-current="page"{% endif %}>All files</a>
+      {% for key, label in categories.items() %}<a href="{{ url_for('dashboard.artifacts', type=key) }}" {% if category == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    {% if category == 'all' %}{{ empty_state('artifacts', 'No artifacts yet', 'Files will appear here once artifact storage is available.') }}
+    {% else %}{{ empty_state('artifacts', 'No ' ~ categories[category] | lower ~ ' yet', 'Files in this category will appear here once storage is available.') }}{% endif %}
+  </section>
+{% endblock %}

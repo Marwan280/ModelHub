@@ -1,0 +1,17 @@
+name: Project task
+description: Track an implementation, infrastructure, or documentation task
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Describe the deliverable and link the milestone or course requirement it supports.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Describe the result or evidence that will show the task is complete.
+    validations:
+      required: true

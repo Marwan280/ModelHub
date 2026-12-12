@@ -1,0 +1,15 @@
+.git
+.github
+.env*
+.aws
+*.pem
+*.key
+*.p12
+*.pfx
+.venv
+venv
+.pytest_cache
+**/__pycache__
+docs
+scripts
+tests

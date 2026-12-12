@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, field %}
+{% set heading = 'Edit project' if project else 'New project' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block breadcrumbs %}<a href="{{ url_for('projects.index') }}">Projects</a><span class="crumb-icon">{{ icon('chevron', 13) }}</span><span aria-current="page">{{ heading }}</span>{% endblock %}
+
+{% block content %}
+  <div class="page-heading"><div><h1>{{ heading }}</h1><p>{{ 'Update the project name or description.' if project else 'Give related experiments a place to live.' }}</p></div></div>
+  <form method="post" class="form-stack narrow-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="panel form-panel" aria-labelledby="details-heading">
+      <h2 id="details-heading">Project details</h2>
+      {% if errors %}<p class="validation-summary" role="alert">Check the highlighted fields.</p>{% endif %}
+      {{ field('Project name', 'name', values, errors, required=true, maxlength=80, placeholder='e.g. Plant Disease Classifier') }}
+      {{ field('Description', 'description', values, errors, type='textarea', maxlength=300, placeholder='What are you trying to learn or measure?') }}
+    </section>
+    <div class="form-actions">
+      {% if project %}<a class="button button--quiet delete-link" href="{{ url_for('projects.delete', project_id=project.id) }}">Delete project</a>{% endif %}
+      <a class="button button--secondary" href="{{ url_for('projects.detail', project_id=project.id) if project else url_for('projects.index') }}">Cancel</a>
+      <button class="button button--primary" type="submit">{{ 'Save changes' if project else 'Create project' }}</button>
+    </div>
+  </form>
+{% endblock %}

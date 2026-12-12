@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state %}
+{% block title %}Projects{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">Projects</span>{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <div><h1>Projects</h1><p>Group experiments that answer the same research question.</p></div>
+    <a class="button button--primary" href="{{ url_for('projects.new') }}">{{ icon('plus', 17) }} New project</a>
+  </div>
+
+  <form class="filters" method="get" role="search" aria-label="Filter projects">
+    <div class="search-control">{{ icon('search', 18) }}<label for="project-search" class="visually-hidden">Search projects</label><input id="project-search" name="q" type="search" value="{{ query }}" placeholder="Search projects" maxlength="120"></div>
+    <label for="activity" class="visually-hidden">Project activity</label>
+    <select id="activity" name="activity">
+      {% for key, label in [('all', 'All activity'), ('active', 'With experiments'), ('empty', 'Without experiments')] %}<option value="{{ key }}" {% if activity == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button class="button button--secondary" type="submit">Apply filters</button>
+    {% if query or activity != 'all' %}<a class="button button--quiet" href="{{ url_for('projects.index') }}">Clear</a>{% endif %}
+  </form>
+
+  {% if project_rows %}
+    <div class="project-grid">
+      {% for project, count in project_rows %}
+        <article class="panel project-card">
+          <span class="icon-tile">{{ icon('projects', 20) }}</span>
+          <h2><a href="{{ url_for('projects.detail', project_id=project.id) }}">{{ project.name }}</a>{% if project.is_sample %} <span class="sample-tag">Sample</span>{% endif %}</h2>
+          {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+          <div class="project-card-footer"><span>{{ icon('experiments', 16) }} {{ count }} {{ 'experiment' if count == 1 else 'experiments' }}</span><a class="subtle-link" href="{{ url_for('projects.detail', project_id=project.id) }}" aria-label="Open {{ project.name }}">Open {{ icon('arrow', 15) }}</a></div>
+        </article>
+      {% endfor %}
+    </div>
+  {% elif total %}<div class="panel">{{ empty_state('search', 'No matching projects', 'Try another search or clear the activity filter.', url_for('projects.index'), 'Clear filters') }}</div>
+  {% else %}<div class="panel">{{ empty_state('projects', 'No projects yet', 'Create your first project to bring related experiments together.', url_for('projects.new'), 'Create project') }}</div>{% endif %}
+{% endblock %}

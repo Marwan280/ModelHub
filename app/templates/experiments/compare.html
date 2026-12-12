@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state %}
+{% block title %}Compare Runs{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">Compare Runs</span>{% endblock %}
+{% block top_actions %}{% if project_id %}<a class="button button--quiet button--small" href="{{ url_for('projects.detail', project_id=project_id) }}">Open project {{ icon('arrow', 15) }}</a>{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="page-heading"><div><h1>Compare Runs</h1><p>Compare runs from the same project using a metric you recorded.</p></div></div>
+
+  {% if projects %}
+    <section class="panel compare-options" aria-label="Comparison filters">
+      <form class="filters compare-project-form" method="get" aria-label="Choose comparison project">
+        <div class="inline-field"><label for="compare-project">Project</label>
+          <select id="compare-project" name="project">
+            {% for project in projects %}<option value="{{ project.id }}" {% if project.id == project_id %}selected{% endif %}>{{ project.name }}{% if project.is_sample %} (Sample){% endif %}</option>{% endfor %}
+          </select>
+        </div>
+        <input type="hidden" name="metric" value="{{ metric }}">
+        <button type="submit" class="button button--secondary">Apply project</button>
+      </form>
+      {% if candidates | length >= 2 %}
+        {% set selected_ids = selected | map(attribute='id') | list %}
+        <form method="get" class="compare-run-form" data-run-picker>
+          <input type="hidden" name="project" value="{{ project_id }}">
+          <input type="hidden" name="selection" value="{{ project_id }}">
+          <fieldset><legend>Runs to compare <span class="muted">(choose 2 to 4)</span></legend>
+            <div class="run-picker">
+              {% for run in candidates %}<label class="run-choice"><input type="checkbox" name="run" value="{{ run.id }}" {% if run.id in selected_ids %}checked{% endif %}><span>{{ run.name }}</span>{% if run.is_sample %}<span class="sample-tag">Sample</span>{% endif %}</label>{% endfor %}
+            </div>
+          </fieldset>
+          <div class="filters metric-filter">
+            <div class="inline-field"><label for="metric">Metric</label><select id="metric" name="metric">{% for key, label in metrics.items() %}<option value="{{ key }}" {% if key == metric %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+            <button type="submit" class="button button--primary">Compare selected</button>
+            <span class="muted" role="status" data-selection-count></span>
+          </div>
+        </form>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if invalid_runs %}<p class="validation-summary" role="status">Some selections are unavailable for this project. Choose runs from the list above.</p>{% endif %}
+  {% if too_many %}<p class="validation-summary" role="status">Showing the four newest selected runs. Select up to four to change the comparison.</p>{% endif %}
+
+  {% if selected | length >= 2 %}
+    <section class="panel section-panel chart-panel" aria-labelledby="chart-heading">
+      <div class="panel-heading"><div><h2 id="chart-heading">{{ metrics[metric] }} by run</h2><p>{% if metric == 'loss' %}Lower is better.{% if scale > 0 %} The scale ends at {{ scale | score('loss') }}.{% endif %}{% else %}Higher is better. Scores are shown as percentages.{% endif %}</p></div></div>
+      {% if best_score is not none %}
+        <ul class="bar-chart" aria-label="{{ metrics[metric] }} by run">
+          {% for run in selected %}
+            {% set value = run.metrics.get(metric) %}
+            <li><span class="bar-label">{{ run.name }}{% if value is not none and value == best_score %}<small class="best-result">Best result</small>{% endif %}</span><span class="bar-track" aria-hidden="true"><span class="bar-fill {% if value is not none and value == best_score %}bar-fill--best{% endif %}" style="--bar-width: {{ value / scale * 100 if value is not none and scale > 0 else 0 }}%"></span></span><strong class="number">{{ value | score(metric) }}</strong></li>
+          {% endfor %}
+        </ul>
+      {% else %}{{ empty_state('compare', 'No scores for this metric', 'Choose a metric recorded by at least one selected run.') }}{% endif %}
+    </section>
+
+    <section class="panel section-panel" aria-labelledby="comparison-heading">
+      <div class="panel-heading"><div><h2 id="comparison-heading">Side-by-side comparison</h2><p>A dash means the experiment did not record that value.</p><p class="mobile-scroll-hint">Scroll horizontally to see all selected runs.</p></div></div>
+      <div class="scroller" role="region" aria-label="Side-by-side comparison table" tabindex="0">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">Field</th>{% for run in selected %}<th scope="col"><a class="table-link" href="{{ url_for('experiments.detail', run_id=run.id) }}">{{ run.name }}</a>{% if run.is_sample %} <span class="sample-tag">Sample</span>{% endif %}</th>{% endfor %}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Model</th>{% for run in selected %}<td>{{ run.model_name }}</td>{% endfor %}</tr>
+            {% for key, label in metrics.items() %}<tr {% if key == metric %}class="highlight-row"{% endif %}><th scope="row">{{ label }}</th>{% for run in selected %}<td class="number">{{ run.metrics.get(key) | score(key) }}</td>{% endfor %}</tr>{% endfor %}
+            <tr><th scope="row">Learning rate</th>{% for run in selected %}<td>{{ run.learning_rate if run.learning_rate is not none else '—' }}</td>{% endfor %}</tr>
+            <tr><th scope="row">Batch size</th>{% for run in selected %}<td>{{ run.batch_size if run.batch_size is not none else '—' }}</td>{% endfor %}</tr>
+            <tr><th scope="row">Epochs</th>{% for run in selected %}<td>{{ run.epochs if run.epochs is not none else '—' }}</td>{% endfor %}</tr>
+            {% if selected | selectattr('additional_hyperparameters') | list %}<tr><th scope="row">Other settings</th>{% for run in selected %}<td>{% if run.additional_hyperparameters %}<code>{{ run.additional_hyperparameters | tojson }}</code>{% else %}—{% endif %}</td>{% endfor %}</tr>{% endif %}
+            {% if selected | selectattr('notes') | list %}<tr><th scope="row">Notes</th>{% for run in selected %}<td>{{ run.notes or '—' }}</td>{% endfor %}</tr>{% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% elif not projects %}<div class="panel">{{ empty_state('compare', 'No runs to compare', 'Create a project and add at least two experiments.', url_for('projects.new'), 'Create project') }}</div>
+  {% elif candidates | length < 2 %}<div class="panel section-panel">{{ empty_state('compare', 'At least two runs are needed', 'Add more runs to this project to compare their results.', url_for('experiments.new', project=project_id), 'Add experiment') }}</div>
+  {% else %}<div class="panel section-panel">{{ empty_state('compare', 'Select at least two runs', 'Choose two to four experiments in the list above.') }}</div>{% endif %}
+{% endblock %}

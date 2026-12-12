@@ -1,0 +1,49 @@
+{% macro icon(name, size=18) %}
+  <svg class="icon" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{% endmacro %}
+
+{% macro empty_state(icon_name, title, description, url=none, label=none) %}
+  <div class="empty-state">
+    <span class="icon-tile">{{ icon(icon_name, 21) }}</span>
+    <h3>{{ title }}</h3>
+    <p>{{ description }}</p>
+    {% if url %}<a class="button button--secondary" href="{{ url }}">{{ label }}</a>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro run_table(runs, show_projects=false) %}
+  <div class="scroller runs-scroller">
+    <table class="runs-table" role="table" aria-label="Experiment runs">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Experiment</th>{% if show_projects %}<th role="columnheader" scope="col">Project</th>{% endif %}<th role="columnheader" scope="col">Model</th><th role="columnheader" scope="col">Accuracy</th><th role="columnheader" scope="col">F1-score</th><th role="columnheader" scope="col">Created</th></tr></thead>
+      <tbody role="rowgroup">
+        {% for run in runs %}
+          <tr id="{{ run.id }}" role="row">
+            <td class="run-name" role="cell">
+              <a class="table-link" href="{{ url_for('experiments.detail', run_id=run.id) }}">{{ run.name }}</a>
+              {% if run.is_sample %}<span class="sample-tag">Sample</span>{% endif %}
+            </td>
+            {% if show_projects %}<td role="cell"><span class="mobile-label" aria-hidden="true">Project</span>{{ run.project.name }}</td>{% endif %}
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Model</span><span class="model-label">{{ run.model_name }}</span></td>
+            <td class="number" role="cell"><span class="mobile-label" aria-hidden="true">Accuracy</span>{{ run.metrics.get('accuracy') | score }}</td>
+            <td class="number" role="cell"><span class="mobile-label" aria-hidden="true">F1-score</span>{{ run.metrics.get('f1') | score }}</td>
+            <td class="date" role="cell"><span class="mobile-label" aria-hidden="true">Created</span><time datetime="{{ run.created_at.date().isoformat() }}">{{ run.created_at | short_date }}</time></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}
+
+{% macro field(label, key, values, errors, type='text', help='', required=false, placeholder='', maxlength=none, min=none, max=none, step=none) %}
+  {% set description = ((key ~ '-hint') if help else '') ~ ((' ' ~ key ~ '-error') if errors.get(key) else '') %}
+  <div class="field">
+    <label for="{{ key }}">{{ label }}{% if required %}<span class="required" aria-hidden="true"> *</span>{% endif %}</label>
+    {% if type == 'textarea' %}
+      <textarea id="{{ key }}" name="{{ key }}" rows="3" {% if maxlength %}maxlength="{{ maxlength }}"{% endif %} {% if placeholder %}placeholder="{{ placeholder }}"{% endif %} {% if description %}aria-describedby="{{ description | trim }}"{% endif %} {% if errors.get(key) %}aria-invalid="true"{% endif %}>{{ values[key] }}</textarea>
+    {% else %}
+      <input id="{{ key }}" name="{{ key }}" type="{{ type }}" value="{{ values[key] }}" {% if required %}required{% endif %} {% if maxlength %}maxlength="{{ maxlength }}"{% endif %} {% if min is not none %}min="{{ min }}"{% endif %} {% if max is not none %}max="{{ max }}"{% endif %} {% if step is not none %}step="{{ step }}"{% endif %} {% if placeholder %}placeholder="{{ placeholder }}"{% endif %} {% if description %}aria-describedby="{{ description | trim }}"{% endif %} {% if errors.get(key) %}aria-invalid="true"{% endif %}>
+    {% endif %}
+    {% if help %}<small id="{{ key }}-hint">{{ help }}</small>{% endif %}
+    {% if errors.get(key) %}<small class="field-error" id="{{ key }}-error">{{ errors[key] }}</small>{% endif %}
+  </div>
+{% endmacro %}

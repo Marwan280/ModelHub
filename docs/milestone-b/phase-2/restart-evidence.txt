@@ -1,0 +1,13 @@
+ModelHub Phase 2 browser persistence check
+Synthetic values entered through the Flask forms.
+Project ID: ca8d3098b6554afca46cc7f954d339df
+Original Flask process: 34004
+Stopped at (UTC): 2026-12-11T17:57:53.633Z
+HTTP listener check while stopped: connection failed as expected.
+New Flask process: 33944
+Restarted at (UTC): 2026-12-11T17:57:55.587Z
+Reloaded the same project and run IDs.
+Baseline Run | Logistic Regression | accuracy 0.85 | F1 0.82
+Improved Run | BERT | accuracy 0.94 | F1 0.93
+Compare Runs after restart marked Improved Run as the best F1 (93.0%).
+Chrome reported no page or console errors during the workflow.

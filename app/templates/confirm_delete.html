@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% set heading = 'Delete ' ~ kind %}
+{% block title %}{{ heading }}{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">{{ heading }}</span>{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><h1>{{ heading }}</h1><p>Review this change before confirming.</p></div></div>
+  <form method="post" class="form-stack narrow-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="panel form-panel" aria-labelledby="delete-record">
+      <h2 id="delete-record">{{ record.name }}</h2>
+      {% if kind == 'project' %}
+        <p>Deleting this project permanently deletes all of its experiment runs. The project currently has {{ run_count }} {{ 'run' if run_count == 1 else 'runs' }}.</p>
+      {% else %}<p>Deleting this experiment permanently removes its metrics, settings and notes.</p>{% endif %}
+    </section>
+    <div class="form-actions"><a class="button button--secondary" href="{{ cancel_url }}">Cancel</a><button class="button button--primary" type="submit">{{ heading }}</button></div>
+  </form>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state, field %}
+{% set heading = 'Edit experiment' if run else 'Add experiment' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block breadcrumbs %}<a href="{{ url_for('experiments.index') }}">Experiments</a><span class="crumb-icon">{{ icon('chevron', 13) }}</span><span aria-current="page">{{ heading }}</span>{% endblock %}
+
+{% block content %}
+  {% set cancel_url = url_for('projects.detail', project_id=values.project_id) if values.project_id in project_ids else url_for('experiments.index') %}
+  <div class="page-heading"><div><h1>{{ heading }}</h1><p>{{ 'Update the settings or results for this run.' if run else 'Log the settings and results from a training run.' }}</p></div></div>
+
+  {% if projects %}
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if errors %}<p class="validation-summary" role="alert">Check the highlighted fields.</p>{% endif %}
+      <section class="panel form-panel" aria-labelledby="run-details">
+        <h2 id="run-details">Run details</h2>
+        <div class="field">
+          <label for="project_id">Project<span class="required" aria-hidden="true"> *</span></label>
+          <select id="project_id" name="project_id" required {% if errors.get('project_id') %}aria-invalid="true" aria-describedby="project-id-error"{% endif %}>
+            <option value="">Choose a project</option>
+            {% for project in projects %}<option value="{{ project.id }}" {% if project.id == values.project_id %}selected{% endif %}>{{ project.name }}{% if project.is_sample %} (Sample){% endif %}</option>{% endfor %}
+          </select>
+          {% if errors.get('project_id') %}<small class="field-error" id="project-id-error">{{ errors.project_id }}</small>{% endif %}
+        </div>
+        <div class="fields-grid fields-grid--two">
+          {{ field('Experiment name', 'name', values, errors, required=true, maxlength=100, placeholder='e.g. Augmented training') }}
+          {{ field('Model name', 'model', values, errors, required=true, maxlength=100, placeholder='e.g. ResNet-18') }}
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="hyperparameters-heading">
+        <h2 id="hyperparameters-heading">Hyperparameters</h2>
+        <div class="fields-grid">
+          {{ field('Learning rate', 'learning_rate', values, errors, type='number', min=0, step='any', placeholder='0.001') }}
+          {{ field('Batch size', 'batch_size', values, errors, type='number', min=1, max=1000000, step=1, placeholder='32') }}
+          {{ field('Number of epochs', 'epochs', values, errors, type='number', min=1, max=1000000, step=1, placeholder='20') }}
+        </div>
+        {{ field('Additional hyperparameters', 'extra', values, errors, type='textarea', maxlength=1000, help='Optional JSON object.', placeholder='{"optimizer": "Adam"}') }}
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="metrics-heading">
+        <div><h2 id="metrics-heading">Evaluation metrics</h2><p class="section-description">Each metric is optional. Enter scores from 0 to 1, and loss as a non-negative number.</p></div>
+        <div class="fields-grid">
+          {% for key, label in metrics.items() %}
+            {{ field(label, key, values, errors, type='number', min=0, max=1 if key != 'loss' else none, step='any', placeholder='0.15' if key == 'loss' else '0.90') }}
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Notes and artifacts</h2>
+        {{ field('Experiment notes', 'notes', values, errors, type='textarea', maxlength=1000, placeholder='Record your dataset split, observations, or changes.') }}
+        <div class="notice">{{ icon('lock', 18) }}<div><strong>Uploads planned</strong><p>These file slots will be available when artifact storage is connected.</p></div></div>
+        <ul class="artifact-slots" aria-label="Planned upload slots">
+          {% for label in ('Dataset', 'Trained model', 'Plot') %}<li>{{ icon('artifacts', 17) }}<span>{{ label }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      <div class="form-actions"><a class="button button--secondary" href="{{ url_for('experiments.detail', run_id=run.id) if run else cancel_url }}">Cancel</a><button class="button button--primary" type="submit">{{ 'Save changes' if run else 'Save experiment' }}</button></div>
+    </form>
+  {% else %}<div class="panel">{{ empty_state('projects', 'Create a project first', 'Each experiment belongs to a project.', url_for('projects.new'), 'Create project') }}</div>{% endif %}
+{% endblock %}

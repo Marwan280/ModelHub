@@ -1,0 +1,8 @@
+ModelHub Phase 2 review test results
+
+Command: .\.venv\Scripts\python.exe -m pytest -q
+Environment: Python 3.12.16 with the isolated PostgreSQL 16 test database
+Exit code: 0
+
+Actual pytest output:
+30 passed in 6.60s

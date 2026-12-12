@@ -1,0 +1,50 @@
+{% from 'components/ui.html' import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F7F8">
+  <title>{% block title %}Overview{% endblock %} · ModelHub</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  {% include 'components/icons.html' %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <a class="brand" href="{{ url_for('dashboard.index') }}"><span class="brand-mark">{{ icon('logo', 20) }}</span><span>ModelHub</span></a>
+        <button class="nav-toggle button button--secondary" type="button" aria-label="Toggle navigation" aria-controls="sidebar-content" aria-expanded="true" hidden>{{ icon('menu', 20) }}</button>
+      </div>
+      <div class="sidebar-content" id="sidebar-content">
+        {% set links = [('dashboard.index', 'overview', 'Overview'), ('projects.index', 'projects', 'Projects'), ('experiments.index', 'experiments', 'Experiments'), ('experiments.compare', 'compare', 'Compare Runs'), ('dashboard.artifacts', 'artifacts', 'Artifacts')] %}
+        <nav class="side-nav" aria-label="Main navigation">
+          {% for endpoint, item, label in links %}
+            {% set active = request.endpoint == endpoint or (item == 'projects' and request.blueprint == 'projects') or (item == 'experiments' and request.blueprint == 'experiments' and request.endpoint != 'experiments.compare') %}
+            <a href="{{ url_for(endpoint) }}" {% if active %}aria-current="{{ 'page' if request.endpoint == endpoint else 'location' }}"{% endif %}>{{ icon(item) }}<span>{{ label }}</span></a>
+          {% endfor %}
+        </nav>
+        <div class="sidebar-note"><span class="workspace-mark" aria-hidden="true">MH</span><div><strong>Local workspace</strong><small>Saved in PostgreSQL</small></div></div>
+      </div>
+    </aside>
+    <div class="app-body">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{{ url_for('dashboard.index') }}">Workspace</a><span class="crumb-icon">{{ icon('chevron', 13) }}</span>
+            {% block breadcrumbs %}<span aria-current="page">Overview</span>{% endblock %}
+          </nav>
+          <div class="top-actions">{% block top_actions %}{% endblock %}</div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        {% for message in get_flashed_messages() %}<div class="notice" role="status">{{ icon('info', 17) }}<p>{{ message }}</p></div>{% endfor %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

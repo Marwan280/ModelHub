@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% from 'components/ui.html' import icon, empty_state, run_table %}
+{% block title %}Experiments{% endblock %}
+{% block breadcrumbs %}<span aria-current="page">Experiments</span>{% endblock %}
+
+{% block content %}
+  <div class="page-heading">
+    <div><h1>Experiments</h1><p>Review model runs, evaluation scores and dates across projects.</p></div>
+    <a class="button button--primary" href="{{ url_for('experiments.new', project=project_id) }}">{{ icon('plus', 17) }} Add experiment</a>
+  </div>
+
+  {% if projects %}
+    <form class="filters" method="get" aria-label="Filter experiments">
+      <div class="inline-field"><label for="experiment-project">Project</label>
+        <select id="experiment-project" name="project">
+          <option value="">All projects</option>
+          {% for project in projects %}<option value="{{ project.id }}" {% if project.id == project_id %}selected{% endif %}>{{ project.name }}{% if project.is_sample %} (Sample){% endif %}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="button button--secondary" type="submit">Apply filter</button>
+    </form>
+  {% endif %}
+
+  <section class="panel section-panel" aria-labelledby="experiments-heading">
+    <div class="panel-heading"><div><h2 id="experiments-heading">Experiment runs</h2><p>{{ runs | length }} {{ 'run' if runs | length == 1 else 'runs' }} shown.</p></div></div>
+    {% if runs %}{{ run_table(runs, true) }}
+    {% elif projects %}{{ empty_state('experiments', 'No runs here yet', 'Log a run to see it alongside the others.', url_for('experiments.new', project=project_id), 'Add experiment') }}
+    {% else %}{{ empty_state('projects', 'Create a project first', 'Each experiment belongs to a project.', url_for('projects.new'), 'Create project') }}{% endif %}
+  </section>
+{% endblock %}

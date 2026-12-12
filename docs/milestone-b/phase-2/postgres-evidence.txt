@@ -1,0 +1,30 @@
+ModelHub Phase 2 PostgreSQL verification
+Queried the development database after the browser restart check. Values are synthetic.
+Browser-verified project ID: ca8d3098b6554afca46cc7f954d339df
+
+SQL:
+SHOW server_version;
+SELECT version_num AS migration FROM alembic_version;
+SELECT p.name AS project, e.name AS experiment, e.model_name,
+       round(e.accuracy::numeric, 2) AS accuracy, round(e.f1_score::numeric, 2) AS f1_score,
+       e.is_sample
+FROM projects AS p
+JOIN experiments AS e ON e.project_id = p.id
+WHERE p.id = :'demo_id'
+ORDER BY e.created_at, e.id;
+Result:
+ server_version
+----------------
+ 16.16
+(1 row)
+
+  migration
+--------------
+ 4a1f02b3c710
+(1 row)
+
+         project         |  experiment  |     model_name      | accuracy | f1_score | is_sample
+-------------------------+--------------+---------------------+----------+----------+-----------
+ Sentiment Analysis Demo | Baseline Run | Logistic Regression |     0.85 |     0.82 | f
+ Sentiment Analysis Demo | Improved Run | BERT                |     0.94 |     0.93 | f
+(2 rows)
