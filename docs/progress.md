@@ -6,8 +6,8 @@
 | 2. Backend and PostgreSQL integration | Complete | Persist projects and runs with SQLAlchemy, add editing and confirmed deletion, and verify the comparison after restart. |
 | 3. Docker and Docker Compose | Complete | Build the Flask image and run it with PostgreSQL through Docker Compose. |
 | 4. Local testing and persistence | Complete | Verified that a saved experiment remained available after the Compose containers were recreated. |
-| 5. AWS VPC and networking | Next | Set up and document the VPC, subnets, routes, Internet Gateway and security group in the AWS lab. |
-| 6. AWS EC2 setup | Planned | Launch the EC2 instance and record its configuration. |
+| 5. AWS VPC and networking | Complete | Configured the custom VPC, subnets, route tables, Internet Gateway and security group. [B3 network evidence](milestone-b/B3/README.md#network-configuration) |
+| 6. AWS EC2 setup | Complete | Launched EC2 in the public subnet, verified status checks, and authenticated over SSH. [B3 EC2 evidence](milestone-b/B3/README.md#ec2-configuration-and-access) |
 | 7. Milestone B verification | Planned | Rehearse the local demo and collect Docker and EC2/VPC evidence, lab restrictions and technical risks. |
 | Milestone C cloud integration | Planned | Connect EBS, S3 and IAM, then document AWS CLI operations, recovery and costs. Review the optional AI Agent with the team. |
 
