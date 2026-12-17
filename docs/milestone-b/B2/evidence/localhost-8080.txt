@@ -1,0 +1,113 @@
+B2 port verification | 2026-12-17T17:26:53.7389548+02:00
+Previous 8080 owner: /modelhub-local-app-1, Compose project modelhub-local, host bindings {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+Previous PostgreSQL container: /modelhub-local-db-1, named volume modelhub-local_postgres-data
+
+Before switching the B2 host port | 2026-12-17T17:26:53.7568712+02:00
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+modelhub-b2-20261217-app-1   modelhub-b2-20261217-app   "sh -ec 'flask --app…"   app       24 minutes ago   Up 23 minutes (healthy)   127.0.0.1:18082->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        24 minutes ago   Up 24 minutes (healthy)   5432/tcp
+app ID=c83cf7e3ef14130946604abdf2b89be9f72b19af888eb690aebfe1fa7231a29e; health=healthy
+db  ID=e429e250fdd5a7042d06ca10e945750e431e61fb11048a92945f67136c663738; health=healthy
+Volume: modelhub-b2-20261217_postgres-data
+App host port bindings: {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"18082"}]}
+DB host port bindings: {}
+Shared Docker network: modelhub-b2-20261217_default
+Gunicorn PID 1 real and effective UIDs: 999 999
+PostgreSQL PID 1 real and effective UIDs: 70 70
+Host GET / -> 200
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+Default Compose port with the local override removed: 127.0.0.1:8080 -> 8000/tcp
+Stopped: /modelhub-local-app-1 exited (exit 0)
+Stopped: /modelhub-local-db-1 exited (exit 0)
+
+> docker compose up -d --no-deps --force-recreate --wait --wait-timeout 120 app
+ Container modelhub-b2-20261217-app-1 Recreate
+ Container modelhub-b2-20261217-app-1 Recreated
+ Container modelhub-b2-20261217-app-1 Starting
+ Container modelhub-b2-20261217-app-1 Started
+ Container modelhub-b2-20261217-app-1 Waiting
+ Container modelhub-b2-20261217-app-1 Healthy
+Named volumes retained: modelhub-b2-20261217_postgres-data, modelhub-local_postgres-data; all pre-existing Docker volume names are still present.
+
+B2 on the default host port | 2026-12-17T17:27:05.7365433+02:00
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+modelhub-b2-20261217-app-1   modelhub-b2-20261217-app   "sh -ec 'flask --app…"   app       7 seconds ago    Up 6 seconds (healthy)    127.0.0.1:8080->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        24 minutes ago   Up 24 minutes (healthy)   5432/tcp
+app ID=6586eae9593c25cc77c2c1a677ee168f552dac7366e19d97b0bb99a08d6486f4; health=healthy
+db  ID=e429e250fdd5a7042d06ca10e945750e431e61fb11048a92945f67136c663738; health=healthy
+Volume: modelhub-b2-20261217_postgres-data
+App host port bindings: {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+DB host port bindings: {}
+Shared Docker network: modelhub-b2-20261217_default
+Gunicorn PID 1 real and effective UIDs: 999 999
+PostgreSQL PID 1 real and effective UIDs: 70 70
+Host GET / -> 200
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+Gunicorn startup verified, with no control socket error or ERROR/CRITICAL entries in reviewed startup logs.
+Gunicorn command includes --no-control-socket.
+GET http://localhost:8080/ -> 200
+port8080: Chrome 147.0.7727.116, http://localhost:8080
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+
+The first Chrome pass timed out waiting for the full load event on the baseline run page.
+Browser retry | 2026-12-17T17:27:59.2792414+02:00 | Verify HTTP responses and rendered content after DOMContentLoaded.
+port8080: Chrome 147.0.7727.116, http://localhost:8080
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+
+Chrome retry | 2026-12-17T17:28:59.2002542+02:00 | Map localhost to the configured IPv4 loopback address 127.0.0.1 in this browser session.
+port8080: Chrome 147.0.7727.116, http://localhost:8080
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+Port, health, stored records, and browser comparison verified.
+
+Stock localhost HTTP check | 2026-12-17T17:29:22.4716780+02:00 | No forced address-family or hostname mapping.
+GET / -> 200 via 127.0.0.1
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200 via 127.0.0.1
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200 via 127.0.0.1
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200 via 127.0.0.1
+GET /compare?project=b08176220e54487e85c6e624588a3df9&selection=b08176220e54487e85c6e624588a3df9&run=474e008f3df1432692b0519295e309e5&run=f6116aec58e04c69b69358e21b606a29&metric=accuracy -> 200 via 127.0.0.1
+
+Dual loopback check | 2026-12-17T17:30:33.0057159+02:00
+B2 app before recreation: 6586eae9593c25cc77c2c1a677ee168f552dac7366e19d97b0bb99a08d6486f4
+B2 database before recreation: e429e250fdd5a7042d06ca10e945750e431e61fb11048a92945f67136c663738
+ Container modelhub-b2-20261217-app-1 Recreate
+ Container modelhub-b2-20261217-app-1 Recreated
+ Container modelhub-b2-20261217-app-1 Starting
+ Container modelhub-b2-20261217-app-1 Started
+ Container modelhub-b2-20261217-app-1 Waiting
+ Container modelhub-b2-20261217-app-1 Healthy
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+modelhub-b2-20261217-app-1   modelhub-b2-20261217-app   "sh -ec 'flask --app…"   app       7 seconds ago    Up 5 seconds (healthy)    127.0.0.1:8080->8000/tcp, [::1]:8080->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        27 minutes ago   Up 27 minutes (healthy)   5432/tcp
+B2 app after recreation: 078e78965d43687c1b799e5ddf6d896f3ae0c01c91ee4a02057ad4157ad277f4
+B2 database after recreation: e429e250fdd5a7042d06ca10e945750e431e61fb11048a92945f67136c663738
+Confirmed only 127.0.0.1:8080 and [::1]:8080 are published by the app.
+curl -4 localhost:8080 -> 200 via 127.0.0.1
+curl -6 localhost:8080 -> 200 via ::1
+
+Final database and browser verification with both localhost addresses available.
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+Gunicorn startup verified, with no control socket error or ERROR/CRITICAL entries in reviewed startup logs.
+Database host bindings: {}
+port8080: Chrome 147.0.7727.116, http://localhost:8080
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+Final Chrome check passed using the default localhost resolver.

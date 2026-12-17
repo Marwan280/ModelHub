@@ -4,7 +4,7 @@ ModelHub is a web workspace for recording and comparing machine learning experim
 
 Built for CSE363 Cloud Computing at Alamein International University.
 
-Phases 1?4 are complete. The next milestone task is [Phase 5, AWS VPC and networking](docs/progress.md#phase-5-scope).
+The [Milestone B evidence index](docs/milestone-b/README.md) includes the B2 local Compose run, synthetic demo, and persistence checks.
 
 ![Comparison of two synthetic experiment runs in ModelHub](docs/milestone-b/phase-2/screenshots/01-comparison-before-restart-desktop.png)
 
@@ -22,17 +22,36 @@ cd ModelHub
 Copy [.env.example](.env.example) to `.env` using `cp .env.example .env` in a Unix shell or `Copy-Item .env.example .env` in PowerShell. Use separate random values for `POSTGRES_PASSWORD` and `SECRET_KEY`. Keep the file local.
 
 ```sh
-docker compose up --build --wait
+docker compose up -d --build --wait --wait-timeout 120
 docker compose ps
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Create a project and two experiment runs, then open **Compare Runs** to select a metric. To populate the workspace with labeled synthetic records, run:
+Wait for `app` and `db` to report `healthy`, then open [http://localhost:8080](http://localhost:8080). Compose publishes the application only on the IPv4 and IPv6 loopback addresses, `127.0.0.1` and `::1`. Create a project and two experiment runs, then open **Compare Runs** to select a metric. To populate the workspace with labeled synthetic records, use the seed command.
 
 ```sh
 docker compose exec app flask --app run seed-demo
 ```
 
-Run `docker compose down` when you finish. The database volume persists across shutdowns and container recreation.
+## Shut down and resume
+
+```sh
+docker compose down
+docker compose up -d --wait --wait-timeout 120
+```
+
+Run the first command when you finish and the second when you want to resume. Compose keeps the named PostgreSQL volume. If you started with `-p <project>`, use the same project name for shutdown and startup so Compose reuses its volume.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Docker cannot connect to the engine | Start Docker Desktop in Linux containers mode or start the Linux Docker Engine, then run `docker info`. |
+| Port 8080 is already in use | Run `docker ps --filter publish=8080` to check for a Docker container using it. To reclaim 8080 from an older ModelHub stack you own, stop that stack's `app` and `db` services while keeping its volume. To run multiple stacks at once, set `MODELHUB_PORT` to a free port for the additional stack. |
+| A service is unhealthy or startup times out | Run `docker compose ps -a` and `docker compose logs --tail 100 app db`. Check PostgreSQL readiness, Alembic output, and Gunicorn startup. |
+| PostgreSQL rejects the password after `.env` changed | Use the password associated with the existing data volume. PostgreSQL uses `POSTGRES_PASSWORD` when initializing a fresh volume. |
+| A previously saved project is missing | Check the Compose project name and port. Different project names use separate volumes. |
+
+See the [B2 local run guide](docs/milestone-b/B2/local-run.md) for a clean build, an isolated demo, and verification commands.
 
 ## Architecture
 
@@ -53,7 +72,7 @@ The app applies Alembic migrations at startup. PostgreSQL is reachable by the Fl
 | [`migrations/`](migrations/) | Alembic database schema history |
 | [`scripts/`](scripts/) | Local database helper |
 | [`tests/`](tests/) | Flask and PostgreSQL integration tests |
-| [`docs/`](docs/) | Proposal, implementation roadmap, and milestone evidence |
+| [`docs/`](docs/) | Proposal, development guides, and milestone evidence |
 | [`.github/`](.github/) | Continuous integration and collaboration templates |
 
 ## Development and verification
@@ -62,6 +81,5 @@ The app applies Alembic migrations at startup. PostgreSQL is reachable by the Fl
 - [Contributing guide](CONTRIBUTING.md) for branches, pull requests, and contribution records.
 - [Milestone A proposal](docs/milestone-a/ModelHub_Milestone_1_Proposal.pdf) for the proposed AWS design and preliminary costs.
 - [Milestone B evidence](docs/milestone-b/README.md) for screenshots, PostgreSQL checks, and the Compose persistence test.
-- [Implementation roadmap](docs/progress.md) for the remaining AWS deployment and verification work.
 
 [GitHub Actions](https://github.com/Marwan280/ModelHub/actions) runs the PostgreSQL integration suite and checks that a record remains available after the Compose services are recreated.

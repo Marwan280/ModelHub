@@ -4,8 +4,10 @@ Record individual contributions using dates and links to commits, pull requests,
 
 | Date | Team member | Technical contribution | Commit, PR, or evidence |
 | --- | --- | --- | --- |
-| | | | |
+| 2026-12-17 | Bassem Ayman (`bassemelmaleh`) | B2. Built and ran an isolated Compose stack, fixed a Gunicorn startup error, recorded two synthetic runs and their persistence, ran the full pytest suite, verified the final demo on localhost:8080, and documented local operation and the B3 handoff. | [B2 evidence and handoff](milestone-b/B2/README.md) |
 
 ## AI assistance
 
 AI assistance was used to review the project structure and prepare repository documentation, collaboration templates, and continuous integration. Add any earlier or later assistance to this section with its scope and the evidence used to verify the work.
+
+For B2, Codex diagnosed the Gunicorn startup error, made the Dockerfile change, ran the Docker, browser, PostgreSQL, and pytest checks, and drafted the local guide and handoff. The [B2 verification record](milestone-b/B2/README.md) links to the captured outputs.

@@ -15,4 +15,4 @@ COPY run.py .
 USER modelhub
 EXPOSE 8000
 
-CMD ["sh", "-ec", "flask --app run db upgrade && exec gunicorn --bind 0.0.0.0:8000 --access-logfile - run:app"]
+CMD ["sh", "-ec", "flask --app run db upgrade && exec gunicorn --no-control-socket --bind 0.0.0.0:8000 --access-logfile - run:app"]
