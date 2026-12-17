@@ -1,0 +1,46 @@
+Run: 2026-12-17T17:05:09.7221151+02:00
+Final B2 app image plus pinned test dependencies
+Command: python -m pytest -q -rA -p no:cacheprovider
+Test role and database: modelhub_test
+Runner shares the isolated test DB network namespace (127.0.0.1:5432).
+Database health=healthy; published ports={}; tmpfs={"/var/lib/postgresql/data":""}
+..............................                                           [100%]
+==================================== PASSES ====================================
+_______________________ test_records_survive_a_fresh_app _______________________
+---------------------------- Captured stderr setup -----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 4a1f02b3c710, Create projects and experiments.
+=========================== short test summary info ============================
+PASSED tests/test_database.py::test_records_survive_a_fresh_app
+PASSED tests/test_database.py::test_update_project_and_run
+PASSED tests/test_database.py::test_safe_deletes_and_cascade
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields0]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields1]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields2]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields3]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields4]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields5]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields6]
+PASSED tests/test_database.py::test_invalid_values_return_a_field_error[bad_fields7]
+PASSED tests/test_database.py::test_invalid_foreign_key_is_rejected_by_form_and_database
+PASSED tests/test_database.py::test_filtering_and_comparison_with_missing_and_zero
+PASSED tests/test_database.py::test_seeding_is_explicit_repeatable_and_preserves_records
+PASSED tests/test_database.py::test_dashboard_f1_is_scoped_to_the_latest_runs_project
+PASSED tests/test_pages.py::test_pages_render[/-Overview]
+PASSED tests/test_pages.py::test_pages_render[/projects-Projects]
+PASSED tests/test_pages.py::test_pages_render[/projects/new-New project]
+PASSED tests/test_pages.py::test_pages_render[/projects/plant-disease-Plant Disease Classifier]
+PASSED tests/test_pages.py::test_pages_render[/experiments-Experiments]
+PASSED tests/test_pages.py::test_pages_render[/experiments/new?project=plant-disease-Add experiment]
+PASSED tests/test_pages.py::test_pages_render[/compare-Compare Runs]
+PASSED tests/test_pages.py::test_pages_render[/artifacts-Artifacts]
+PASSED tests/test_pages.py::test_project_filters
+PASSED tests/test_pages.py::test_create_project_and_run_with_optional_metrics
+PASSED tests/test_pages.py::test_invalid_project_and_experiment
+PASSED tests/test_pages.py::test_comparison_limits_results_to_the_selected_project
+PASSED tests/test_pages.py::test_comparison_handles_no_scores
+PASSED tests/test_pages.py::test_artifacts_category_and_missing_project
+PASSED tests/test_pages.py::test_workspace_before_any_data_exists
+30 passed in 2.96s
+pytest exit code=0

@@ -1,0 +1,126 @@
+Docker engine: 29.10.1
+Compose: 5.8.1
+Base commit: e330f11dd16016cb4e2a75a75f08cf4645c87c9f
+
+Before recreation | 2026-12-17T17:02:38.0505784+02:00
+NAME                         IMAGE                                                                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+modelhub-b2-20261217-app-1   sha256:70d39dda7036048a1fd734508dafee8fa48bcb01c45b5b34d27443e55d851c36   "sh -ec 'flask --app…"   app       3 minutes ago   Up 3 minutes (healthy)   127.0.0.1:18082->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine                                                        "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)   5432/tcp
+app ID=bc08c714d68e60e5c154d95f9f5216b1cc848ca877aad8260b35d10a44746706; health=healthy
+db  ID=ed7239f60ce0ca5a34c9906df76af3450f306e6ed0ba7bb80dbb9b5903c96efb; health=healthy
+Volume: modelhub-b2-20261217_postgres-data
+App host port bindings: {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"18082"}]}
+DB host port bindings: {}
+Shared Docker network: modelhub-b2-20261217_default
+Gunicorn PID 1 real and effective UIDs: 999 999
+PostgreSQL PID 1 real and effective UIDs: 70 70
+Host GET / -> 200
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+
+> docker compose -p modelhub-b2-20261217 up -d --no-deps --force-recreate --wait --wait-timeout 120 app
+ Container modelhub-b2-20261217-app-1 Recreate
+ Container modelhub-b2-20261217-app-1 Recreated
+ Container modelhub-b2-20261217-app-1 Starting
+ Container modelhub-b2-20261217-app-1 Started
+ Container modelhub-b2-20261217-app-1 Waiting
+ Container modelhub-b2-20261217-app-1 Healthy
+
+After app-only recreation | 2026-12-17T17:02:47.7072731+02:00
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+modelhub-b2-20261217-app-1   modelhub-b2-20261217-app   "sh -ec 'flask --app…"   app       7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:18082->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)   5432/tcp
+app ID=5ca322c1ce91f51f1c2de6489a358cea475e2fdc4c3fb1b2870313057f9e12e3; health=healthy
+db  ID=ed7239f60ce0ca5a34c9906df76af3450f306e6ed0ba7bb80dbb9b5903c96efb; health=healthy
+Volume: modelhub-b2-20261217_postgres-data
+App host port bindings: {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"18082"}]}
+DB host port bindings: {}
+Shared Docker network: modelhub-b2-20261217_default
+Gunicorn PID 1 real and effective UIDs: 999 999
+PostgreSQL PID 1 real and effective UIDs: 70 70
+Host GET / -> 200
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+Gunicorn startup verified, with no control socket error or ERROR/CRITICAL entries in reviewed startup logs.
+app: Chrome 147.0.7727.116, http://127.0.0.1:18082
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+
+> docker compose -p modelhub-b2-20261217 down
+ Container modelhub-b2-20261217-app-1 Stopping
+ Container modelhub-b2-20261217-db-1 Stopping
+ Container modelhub-b2-20261217-db-1 Stopped
+ Container modelhub-b2-20261217-db-1 Removing
+ Container modelhub-b2-20261217-db-1 Removed
+ Container modelhub-b2-20261217-app-1 Stopped
+ Container modelhub-b2-20261217-app-1 Removing
+ Container modelhub-b2-20261217-app-1 Removed
+ Network modelhub-b2-20261217_default Removing
+ Network modelhub-b2-20261217_default Removed
+Volume present while the stack is down: modelhub-b2-20261217_postgres-data
+
+> docker compose -p modelhub-b2-20261217 up -d --wait --wait-timeout 120
+ Network modelhub-b2-20261217_default Creating
+ Network modelhub-b2-20261217_default Created
+ Container modelhub-b2-20261217-db-1 Creating
+ Container modelhub-b2-20261217-db-1 Created
+ Container modelhub-b2-20261217-app-1 Creating
+ Container modelhub-b2-20261217-app-1 Created
+ Container modelhub-b2-20261217-db-1 Starting
+ Container modelhub-b2-20261217-db-1 Started
+ Container modelhub-b2-20261217-db-1 Waiting
+ Container modelhub-b2-20261217-db-1 Healthy
+ Container modelhub-b2-20261217-app-1 Starting
+ Container modelhub-b2-20261217-app-1 Started
+ Container modelhub-b2-20261217-db-1 Waiting
+ Container modelhub-b2-20261217-app-1 Waiting
+ Container modelhub-b2-20261217-db-1 Healthy
+ Container modelhub-b2-20261217-app-1 Healthy
+
+After complete Compose stack recreation | 2026-12-17T17:03:05.2557702+02:00
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+modelhub-b2-20261217-app-1   modelhub-b2-20261217-app   "sh -ec 'flask --app…"   app       12 seconds ago   Up 6 seconds (healthy)    127.0.0.1:18082->8000/tcp
+modelhub-b2-20261217-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        12 seconds ago   Up 12 seconds (healthy)   5432/tcp
+app ID=c83cf7e3ef14130946604abdf2b89be9f72b19af888eb690aebfe1fa7231a29e; health=healthy
+db  ID=e429e250fdd5a7042d06ca10e945750e431e61fb11048a92945f67136c663738; health=healthy
+Volume: modelhub-b2-20261217_postgres-data
+App host port bindings: {"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"18082"}]}
+DB host port bindings: {}
+Shared Docker network: modelhub-b2-20261217_default
+Gunicorn PID 1 real and effective UIDs: 999 999
+PostgreSQL PID 1 real and effective UIDs: 70 70
+Host GET / -> 200
+App DNS and SQL: db -> 172.19.0.2; database=modelhub; role=modelhub; server=172.19.0.2:5432; PostgreSQL 16.16
+Alembic revision: 4a1f02b3c710
+Project ID | Run ID | Run | Accuracy | Precision | Recall | F1 | Loss
+b08176220e54487e85c6e624588a3df9 | 474e008f3df1432692b0519295e309e5 | Baseline classifier | 0.82 | 0.81 | 0.79 | 0.8 | 0.48
+b08176220e54487e85c6e624588a3df9 | f6116aec58e04c69b69358e21b606a29 | Tuned classifier | 0.91 | 0.9 | 0.88 | 0.89 | 0.29
+Gunicorn startup verified, with no control socket error or ERROR/CRITICAL entries in reviewed startup logs.
+stack: Chrome 147.0.7727.116, http://127.0.0.1:18082
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+
+> docker compose -p modelhub-b2-20261217 exec -T app flask --app run db check
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+
+All lifecycle and connectivity assertions passed.

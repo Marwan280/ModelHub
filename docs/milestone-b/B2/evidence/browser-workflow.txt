@@ -1,0 +1,22 @@
+before: Chrome 147.0.7727.116, http://127.0.0.1:18082
+GET /projects/new -> 200
+POST /projects/new -> 303
+POST /experiments/new -> 303
+POST /experiments/new -> 303
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+app: Chrome 147.0.7727.116, http://127.0.0.1:18082
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
+stack: Chrome 147.0.7727.116, http://127.0.0.1:18082
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+GET /experiments/474e008f3df1432692b0519295e309e5 -> 200
+GET /experiments/f6116aec58e04c69b69358e21b606a29 -> 200
+GET /projects/b08176220e54487e85c6e624588a3df9 -> 200
+Comparison verified: Baseline 82.0% accuracy / 0.48 loss; Tuned 91.0% accuracy / 0.29 loss (best accuracy).
