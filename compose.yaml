@@ -9,6 +9,7 @@ services:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
     ports:
       - "127.0.0.1:${MODELHUB_PORT:-8080}:8000"
+      - "[::1]:${MODELHUB_PORT:-8080}:8000"
     depends_on:
       db:
         condition: service_healthy
