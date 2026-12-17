@@ -1,0 +1,18 @@
+ModelHub B3 - SSH and instance verification
+Captured at: 2026-12-17 21:34:59 +02:00
+AWS Region: us-east-1
+Instance: modelhub-ec2 (i-0b698b3dd4f5bb49d)
+Source: Marwan workstation, authorized IPv4 source restricted to /32.
+Target: EC2 public IPv4 (redacted), TCP 22.
+TCP 22 connectivity: passed.
+SSH login username: ubuntu.
+SSH command: hostnamectl
+SSH exit status: 0
+Selected remote output:
+ Static hostname: ip-10-0-1-45
+  Virtualization: amazon
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 7.0.0-1021-aws
+    Architecture: x86-64
+ Hardware Vendor: Amazon EC2
+  Hardware Model: t3.small
