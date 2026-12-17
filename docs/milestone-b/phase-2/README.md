@@ -30,4 +30,4 @@ The dashboard shows the highest recorded F1 within the latest run's project. Com
 - [Mobile comparison after restart](screenshots/03-comparison-after-restart-mobile.png)
 - [Mobile run detail after restart](screenshots/04-experiment-after-restart-mobile.png)
 
-The workspace is for local use and provides shared access to records. The Artifacts page previews planned file features. Phase 3 will package the verified app and PostgreSQL into the full Docker Compose setup.
+The workspace is for local use and provides shared access to records. The Artifacts page previews planned file features. [Phase 3 verification](../../progress.md#phase-3-verification) records the completed Docker Compose setup.

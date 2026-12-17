@@ -4,6 +4,8 @@ ModelHub is a web workspace for recording and comparing machine learning experim
 
 Built for CSE363 Cloud Computing at Alamein International University.
 
+Phases 1?4 are complete. The next milestone task is [Phase 5, AWS VPC and networking](docs/progress.md#phase-5-scope).
+
 ![Comparison of two synthetic experiment runs in ModelHub](docs/milestone-b/phase-2/screenshots/01-comparison-before-restart-desktop.png)
 
 ## Quick start
@@ -59,7 +61,7 @@ The app applies Alembic migrations at startup. PostgreSQL is reachable by the Fl
 - [Development guide](docs/development.md) for Windows development, tests, and troubleshooting.
 - [Contributing guide](CONTRIBUTING.md) for branches, pull requests, and contribution records.
 - [Milestone A proposal](docs/milestone-a/ModelHub_Milestone_1_Proposal.pdf) for the proposed AWS design and preliminary costs.
-- [Milestone B evidence](docs/milestone-b/README.md) for screenshots, database and restart checks, and the original Docker prototype.
+- [Milestone B evidence](docs/milestone-b/README.md) for screenshots, PostgreSQL checks, and the Compose persistence test.
 - [Implementation roadmap](docs/progress.md) for the remaining AWS deployment and verification work.
 
 [GitHub Actions](https://github.com/Marwan280/ModelHub/actions) runs the PostgreSQL integration suite and checks that a record remains available after the Compose services are recreated.
