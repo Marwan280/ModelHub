@@ -119,9 +119,19 @@ The B3 documentation records the following EC2 configuration:
 - Root storage: `8 GiB gp3`
 - Region: `us-east-1`
 
-Cost depends on instance runtime, storage, and applicable AWS Academy Learner Lab limits.
+### Estimated AWS Cost
 
-Exact EC2 charges have not yet been calculated.
+The estimate below assumes Linux/Unix On-Demand pricing in US East (N. Virginia), with 730 running hours per month.
+
+| Cost component | Calculation | Estimated cost |
+|---|---:|---:|
+| EC2 `t3.small` | 730 Ã— `$0.0209` | `$15.26/month` |
+| EBS `8 GiB gp3` | 8 Ã— `$0.08` | `$0.64/month` |
+| **Estimated total** | | **`$15.90/month`** |
+
+This is an initial estimate, not an actual AWS invoice. It excludes data transfer, public IPv4 charges, snapshots, additional EBS performance, taxes, and possible T3 Unlimited CPU credit charges.
+
+EBS storage may continue to incur charges while the EC2 instance is stopped if the volume is retained.
 
 ### AWS Academy Learner Lab Balance
 
@@ -133,7 +143,7 @@ The dashboard displayed the following values on December 18, 2026:
 
 The previous lab session was ended afterward, and a new session was started.
 
-**Note:** This is the Learner Lab usage balance, not an AWS billing invoice or a calculated EC2 cost.
+**Note:** The Learner Lab balance is separate from the estimated EC2 cost and is not an AWS billing invoice.
 
 ## 8. Resource Shutdown Checklist
 
@@ -159,6 +169,7 @@ After the B tests and agreed demonstration:
 | Repeatable PowerShell script | Created |
 | PowerShell syntax validation | Passed |
 | Initial cost assumptions | Documented |
+| Estimated AWS cost | Calculated |
 | Lab balance record | Recorded |
 | Shutdown checklist | Drafted |
 
@@ -175,6 +186,6 @@ The contributor's AWS identity and region were verified independently. The Model
 
 A repeatable PowerShell verification script was prepared and passed syntax validation.
 
-The cost assumptions, lab balance, and resource shutdown checklist were documented.
+The initial AWS cost estimate, Learner Lab balance, and resource shutdown checklist were documented.
 
 This document records the B5 work completed within Milestone B.
