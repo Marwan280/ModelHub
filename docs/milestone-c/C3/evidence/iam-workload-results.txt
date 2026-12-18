@@ -1,0 +1,39 @@
+ModelHub C3 IAM workload verification
+Owner: Ghada Hamdy
+Date: 2026-12-18 (Cairo)
+Environment: Ubuntu on modelhub-ec2, Boto3 1.34.46, us-east-1
+
+Selected terminal output. Account ID redacted from the denied-action message.
+
+Allowed action: s3:GetObject
+Bucket: modelhub-c3-artifacts-7m4q2k
+Key: experiments/results.json
+
+Credential source: iam-role
+Caller: LabRole/i-0b698b3dd4f5bb49d
+GetObject HTTP status: 200
+Experiment ID: c3-demo-001
+
+Denied action: account:GetRegionOptStatus
+RegionName: us-east-1
+
+Caller: LabRole/i-0b698b3dd4f5bb49d
+Action: account:GetRegionOptStatus
+HTTP status: 403
+AWS error: AccessDeniedException
+User: arn:aws:sts::<account-id>:assumed-role/LabRole/i-0b698b3dd4f5bb49d is not authorized to perform: account:GetRegionOptStatus on resource: arn:aws:account::<account-id>:account because no identity-based policy allows the account:GetRegionOptStatus action
+
+Additional observations from the same workload role
+
+Caller: LabRole/i-0b698b3dd4f5bb49d
+ListUsers HTTP status: 200
+
+Caller: LabRole/i-0b698b3dd4f5bb49d
+Simulated CreateUser decision: implicitDeny
+
+Caller: LabRole/i-0b698b3dd4f5bb49d
+Action: ec2:EnableEbsEncryptionByDefault (DryRun)
+AWS response: DryRunOperation
+
+The simulation evaluated CreateUser without invoking it. DryRunOperation
+confirmed authorization for the EC2 action without changing encryption settings.
