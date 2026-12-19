@@ -1,0 +1,105 @@
+B6 verification at 2026-12-18T16:21:14.7924078+02:00
+COMMAND: docker compose -p modelhub-b6-20261218 ps -a
+NAME                         IMAGE                      COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+modelhub-b6-20261218-app-1   modelhub-b6-20261218-app   "sh -ec 'flask --app…"   app       About a minute ago   Up 57 seconds (healthy)       127.0.0.1:18086->8000/tcp, [::1]:18086->8000/tcp
+modelhub-b6-20261218-db-1    postgres:16-alpine         "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   5432/tcp
+COMMAND: selected state and health fields only (docker inspect)
+/modelhub-b6-20261218-app-1 status=running health=healthy healthcheck=["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=4).close()"]
+/modelhub-b6-20261218-db-1 status=running health=healthy healthcheck=["CMD","pg_isready","-h","127.0.0.1","-U","modelhub","-d","modelhub"]
+COMMAND: docker compose -p modelhub-b6-20261218 exec -T db pg_isready -h 127.0.0.1 -U modelhub -d modelhub
+127.0.0.1:5432 - accepting connections
+Exit code: 0
+COMMAND: app-container urllib GET /
+200
+Exit code: 0
+COMMAND: SQL synthetic project/experiment retrieval
+            project_id            |              run_id              |            name             |          name           |  model_name   | learning_rate | batch_size | epochs | accuracy | precision | recall | f1_score | loss
+----------------------------------+----------------------------------+-----------------------------+-------------------------+---------------+---------------+------------+--------+----------+-----------+--------+----------+------
+ 124fb454d33443c0bf84dcd28dc46f04 | 343e64c1cc994806a63e3e10b195354a | ModelHub B6 Demo 2026-12-18 | B6 synthetic classifier | Synthetic CNN |         0.001 |         32 |     10 |     0.87 |      0.86 |   0.84 |     0.85 | 0.33
+(1 row)
+
+Exit code: 0
+COMMAND: host HTTP retrieval (project and experiment)
+/projects/124fb454d33443c0bf84dcd28dc46f04 HTTP 200; contains synthetic run=True
+/experiments/343e64c1cc994806a63e3e10b195354a HTTP 200; contains synthetic run=True
+COMMAND: docker compose -p modelhub-b6-20261218 logs --tail 40 app db (selected non-secret runtime logs)
+db-1   | 2026-12-18 14:20:12.465 UTC [35] WARNING:  no usable system locales were found
+db-1   | performing post-bootstrap initialization ... ok
+app-1  | [2026-12-18 14:20:19 +0000] [8] [INFO] Booting worker with pid: 8
+db-1   | syncing data to disk ... ok
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:23 +0000] "GET / HTTP/1.1" 200 7212 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:26 +0000] "GET / HTTP/1.1" 200 7212 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:26 +0000] "GET /static/css/main.css HTTP/1.1" 200 0 "http://localhost:18086/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:26 +0000] "GET /static/js/main.js HTTP/1.1" 200 0 "http://localhost:18086/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:26 +0000] "GET /static/assets/favicon.svg HTTP/1.1" 200 0 "http://localhost:18086/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:28 +0000] "GET / HTTP/1.1" 200 7212 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:29 +0000] "GET /projects/new HTTP/1.1" 200 6246 "http://localhost:18086/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:29 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/projects/new" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:29 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/projects/new" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:33 +0000] "GET / HTTP/1.1" 200 7212 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:34 +0000] "POST /projects/new HTTP/1.1" 303 271 "http://localhost:18086/projects/new" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | initdb: warning: enabling "trust" authentication for local connections
+db-1   | Success. You can now start the database server using:
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:34 +0000] "GET /projects/124fb454d33443c0bf84dcd28dc46f04 HTTP/1.1" 200 6638 "http://localhost:18086/projects/new" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:34 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:34 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:38 +0000] "GET / HTTP/1.1" 200 8318 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:38 +0000] "GET /experiments/new?project=124fb454d33443c0bf84dcd28dc46f04 HTTP/1.1" 200 10726 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:38 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/experiments/new?project=124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | waiting for server to start....2026-12-18 14:20:12.895 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:38 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/experiments/new?project=124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:43 +0000] "POST /experiments/new?project=124fb454d33443c0bf84dcd28dc46f04 HTTP/1.1" 303 337 "http://localhost:18086/experiments/new?project=124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:43 +0000] "GET /projects/124fb454d33443c0bf84dcd28dc46f04 HTTP/1.1" 200 7533 "http://localhost:18086/experiments/new?project=124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:43 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:43 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | 2026-12-18 14:20:12.896 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-18 14:20:12.900 UTC [44] LOG:  database system was shut down at 2026-12-18 14:20:12 UTC
+db-1   | 2026-12-18 14:20:12.903 UTC [41] LOG:  database system is ready to accept connections
+db-1   |  done
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:44 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:49 +0000] "GET /experiments/343e64c1cc994806a63e3e10b195354a HTTP/1.1" 200 6875 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | server started
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:49 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | CREATE DATABASE
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:49 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+db-1   |
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:49 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:51 +0000] "GET /experiments/343e64c1cc994806a63e3e10b195354a HTTP/1.1" 200 6875 "http://localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   |
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:51 +0000] "GET /static/css/main.css HTTP/1.1" 304 0 "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | waiting for server to shut down....2026-12-18 14:20:13.027 UTC [41] LOG:  received fast shutdown request
+db-1   | 2026-12-18 14:20:13.028 UTC [41] LOG:  aborting any active transactions
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:51 +0000] "GET /static/js/main.js HTTP/1.1" 304 0 "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | 2026-12-18 14:20:13.029 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:20:51 +0000] "GET /static/assets/favicon.svg HTTP/1.1" 304 0 "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+db-1   | 2026-12-18 14:20:13.030 UTC [42] LOG:  shutting down
+db-1   | 2026-12-18 14:20:13.031 UTC [42] LOG:  checkpoint starting: shutdown immediate
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:54 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   | 2026-12-18 14:20:13.075 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.031 s, total=0.046 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+db-1   | 2026-12-18 14:20:13.078 UTC [41] LOG:  database system is shut down
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:20:59 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   |  done
+db-1   | server stopped
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:21:04 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   |
+db-1   | PostgreSQL init process complete; ready for start up.
+db-1   |
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:21:10 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   | 2026-12-18 14:20:13.143 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:21:15 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+db-1   | 2026-12-18 14:20:13.143 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+app-1  | 127.0.0.1 - - [18/Dec/2026:14:21:15 +0000] "GET / HTTP/1.1" 200 9804 "-" "Python-urllib/3.12"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:21:15 +0000] "GET /projects/124fb454d33443c0bf84dcd28dc46f04 HTTP/1.1" 200 7355 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.26200; en-US) PowerShell/7.7.0"
+app-1  | 172.18.0.1 - - [18/Dec/2026:14:21:15 +0000] "GET /experiments/343e64c1cc994806a63e3e10b195354a HTTP/1.1" 200 6875 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.26200; en-US) PowerShell/7.7.0"
+db-1   | 2026-12-18 14:20:13.143 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-18 14:20:13.145 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-18 14:20:13.148 UTC [57] LOG:  database system was shut down at 2026-12-18 14:20:13 UTC
+db-1   | 2026-12-18 14:20:13.152 UTC [1] LOG:  database system is ready to accept connections
