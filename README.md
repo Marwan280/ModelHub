@@ -68,7 +68,7 @@ flowchart LR
     end
 ```
 
-The app applies Alembic migrations at startup. PostgreSQL is reachable by the Flask service over the Compose network. The current workspace binds to loopback and supports project and run management, search, and metric comparison. The Artifacts page previews the S3 workflow planned in the proposal.
+The app applies Alembic migrations at startup. PostgreSQL is reachable by the Flask service over the Compose network. The local workspace binds to loopback and supports project and run management, search, and metric comparison. The Artifacts page previews the S3 workflow planned in the proposal. The [AWS architecture and evidence status](docs/architecture/modelhub-aws-architecture.md) reflects the documented EC2 deployment; the [B1 review](docs/milestone-b/B1/README.md) and [C1 decisions](docs/milestone-c/C1/README.md) explain its scope and limits.
 
 | Path | Purpose |
 | --- | --- |
