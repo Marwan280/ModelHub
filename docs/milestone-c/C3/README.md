@@ -58,4 +58,16 @@ The EC2 console confirmed that the restored test volume `vol-0e4044c72f4e66563` 
 
 [December 19 terminal and console evidence for T3 and T5](evidence/postgres-persistence-recovery.txt)
 
-The AWS screenshots are excerpts of the original captures. Account login details and the presigned URL were excluded from the shared evidence.
+### December 19 screenshots
+
+| Step | Captures |
+| --- | --- |
+| Baseline | [PostgreSQL rows before stop/start](screenshots/15-postgres-baseline-query.png) · [Narrow terminal view of the baseline query](screenshots/16-postgres-baseline-query-narrow.png) |
+| Preflight and shutdown | [Shell commands entered at the `psql` prompt](screenshots/17-psql-shell-command-error.png) · [Clean PostgreSQL shutdown](screenshots/18-postgres-clean-shutdown.png) |
+| Snapshot | [10 GiB snapshot in the EC2 console](screenshots/19-ebs-recovery-snapshot.png) |
+| EC2 startup | [Original volume mounted after startup](screenshots/20-ebs-mount-after-ec2-start.png) · [Unsupported Compose `--wait` flag](screenshots/21-compose-start-wait-flag-error.png) · [Containers started manually](screenshots/22-manual-container-start.png) |
+| T3 query | [PostgreSQL accepting connections and returning both original rows](screenshots/23-postgres-rows-after-ec2-start.png) |
+| T5 restore and query | [Restored volume identified in Ubuntu](screenshots/24-restored-volume-identified.png) · [Both rows returned by the isolated PostgreSQL container](screenshots/25-postgres-rows-from-restored-volume.png) |
+| Cleanup | [EC2 console confirms the restored volume was detached](screenshots/26-restored-volume-detached.png) |
+
+The December 18 AWS screenshots are excerpts from the original captures, with account login details and the presigned URL excluded.
