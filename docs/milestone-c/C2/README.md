@@ -2,7 +2,7 @@
 
 **Owner** Marwan Hossam
 
-The Milestone B network and SSH setup was verified on December 17. The December 19 deployment records confirm application-to-database connectivity on EC2. Current external reachability and both blocked-path checks remain open.
+The Milestone B network and SSH setup was verified on December 17. The December 19 deployment records confirm application-to-database connectivity on EC2. The December 19 external verification used a temporary HTTP rule for the workstation's IPv4 /32. The comparison succeeded, both blocked ports timed out, and the original ingress was restored. The demo client must be within the approved HTTP source for the presentation window.
 
 | Component | Last recorded configuration | Evidence |
 | --- | --- | --- |
@@ -14,8 +14,8 @@ The Milestone B network and SSH setup was verified on December 17. The December 
 | Path | Expected | Actual | Status |
 | --- | --- | --- | --- |
 | Allowed: Flask app to PostgreSQL on the Compose network | The app connects and can query its schema. | Both services were healthy, the app reported Alembic revision `4a1f02b3c710` at head, and the workflow used persisted rows. [December 19 evidence](../C4/evidence/ec2-deployment.txt) | **Pass** |
-| External HTTP from an approved client, part of T1 | The application serves the run comparison over TCP 80. | The EC2 loopback workflow passed. The external workstation attempt timed out. [December 19 record](../C4/README.md#t1-and-t2-test-records) | **Pending from an approved source** |
-| Blocked: external PostgreSQL on TCP 5432 | The client cannot open a TCP connection. | No EC2 host listener after restart. A client-side result is needed. [December 19 host evidence](../C4/evidence/ec2-post-restart-check.txt) | **Pending external test** |
-| Blocked: SSH on TCP 22 from outside the authorized ranges | The client cannot open a TCP connection. | The December 19 workstation attempt timed out. A source-matched repeat with current rules and reachability controls is needed. [Prior attempt](../C4/evidence/ec2-deployment.txt) | **Pending controlled repeat** |
+| External HTTP from an approved client, part of T1 | The application serves the run comparison over TCP 80. | TCP 80 connected and the comparison returned HTTP 200 with both existing demo runs and accuracies (82.0% and 91.0%) after the workstation's HTTP source was explicitly approved. [Live check](evidence/external-network-verification-2026-12-19.txt) | **Pass, demo comparison** |
+| Blocked: external PostgreSQL on TCP 5432 | The client cannot open a TCP connection. | TCP 5432 timed out from the same workstation that reached HTTP on port 80. [Live check](evidence/external-network-verification-2026-12-19.txt) · [Host listener evidence](../C4/evidence/ec2-post-restart-check.txt) | **Pass** |
+| Blocked: SSH on TCP 22 from outside the authorized ranges | The client cannot open a TCP connection. | TCP 22 timed out from the HTTP-approved workstation, whose address was outside the SSH source. HTTP succeeded against the same host in the same run. [Live check](evidence/external-network-verification-2026-12-19.txt) | **Pass, unapproved SSH path** |
 
 [Live verification instructions](verification.md) · [Milestone B network baseline](../../milestone-b/B3/README.md)
