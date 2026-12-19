@@ -4,7 +4,7 @@ Ahmed Kamel prepared the B6 rehearsal on December 18, 2026. This index also link
 
 | Responsibility | Consolidated status and evidence |
 | --- | --- |
-| B1 — Yehia Mohamed | Missing dedicated B1 handoff; [proposal](../milestone-a/ModelHub_Milestone_1_Proposal.pdf) is the available reference input for B1. |
+| B1 — Yehia Mohamed | [Architecture review, demo scenario, risks, and owner handoffs](B1/README.md) and [status-labeled AWS diagram](../architecture/modelhub-aws-architecture.md), based on the proposal and B2/B3/C2/C3/C4 evidence. |
 | B2 — Bassem Ayman | Existing verification dated 2026-12-17; [local demo evidence](B2/README.md). |
 | B3 — Marwan Hossam | Existing verification dated 2026-12-17; [VPC/EC2](B3/README.md) and [SSH record](B3/evidence/ssh-verification.txt). [Later C2 live checks](../milestone-c/C2/README.md) are recorded separately. |
 | B4 — Ghada Hamdy | Report dated 2026-12-18; [IAM/storage handoff](B4/README.md), [report](B4/ModelHub-B4-IAM-and-Storage-Report-Revised.pdf), [restrictions/checklist](B4/ModelHub-B4-Requirement-Checklist.md). [C3 workload tests and storage evidence](../milestone-c/C3/README.md) followed in Milestone C. |
