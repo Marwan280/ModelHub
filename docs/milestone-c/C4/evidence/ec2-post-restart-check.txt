@@ -1,0 +1,63 @@
+ModelHub C4 post stop/start health check | 2026-12-19
+Read-only commands run through AWS Systems Manager Session Manager on
+modelhub-ec2 (i-0b698b3dd4f5bb49d, us-east-1a), after the C3 EC2 stop/start
+test and the manual container restart recorded in C3 screenshots 21-22.
+No container, volume, EC2, or Security Group setting was changed by this check.
+Output transcribed from the session. Times are UTC.
+
+13:54:14 date -u; uptime
+13:54:14 up 1:10, 0 user, load average: 0.11, 0.10, 0.09
+
+docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+NAMES                STATUS                       PORTS
+modelhub-ec2-app-1   Up 25 minutes (healthy)      0.0.0.0:80->8000/tcp
+modelhub-ec2-db-1    Up About an hour (healthy)   5432/tcp
+
+docker inspect (StartedAt, RestartCount, Health, RestartPolicy)
+/modelhub-ec2-app-1 start=2026-12-19T13:28:15.439427051Z rc=0 h=healthy p=unless-stopped
+/modelhub-ec2-db-1  start=2026-12-19T12:43:50.507709603Z rc=0 h=healthy p=unless-stopped
+
+ss -ltn | grep -E ':(80|5432) '
+LISTEN 0 4096 0.0.0.0:80 0.0.0.0:*
+(no host listener on 5432; the db port stays inside the Compose network)
+
+curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1/
+HTTP 200
+curl -s http://127.0.0.1/ | grep -o 'ModelHub C4 Persistence Demo'
+ModelHub C4 Persistence Demo
+
+docker exec modelhub-ec2-db-1 psql -XAt -U modelhub -d modelhub
+  -c "select p.id,e.name,e.accuracy,e.loss from projects p
+      join experiments e on e.project_id=p.id order by e.id"
+7e3507ff99d3446fa6bf3904b7b08b2e|C4 tuned classifier|0.91|0.29
+7e3507ff99d3446fa6bf3904b7b08b2e|C4 baseline classifier|0.82|0.48
+
+Storage
+findmnt -n /mnt/modelhub-data
+/mnt/modelhub-data /dev/nvme1n1 ext4 rw,relatime
+grep modelhub /etc/fstab
+UUID=f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9 /mnt/modelhub-data ext4 defaults,nofail 0 2
+df -h /mnt/modelhub-data
+/dev/nvme1n1 9.8G 47M 9.2G 1% /mnt/modelhub-data
+findmnt --verify --tab-file /etc/fstab
+Success, no errors or warnings detected
+stat -c '%a %u:%g %n' /mnt/modelhub-data/postgres
+700 70:70 /mnt/modelhub-data/postgres
+
+Host
+systemctl is-enabled docker
+enabled
+git -C /home/ubuntu/ModelHub-C4 log -1 --format='%h %s'
+3e739c3 Merge remote-tracking branch 'origin/main' into feature/C4-ec2-deployment
+lsb_release -ds
+Ubuntu 24.04.5 LTS
+
+Docker installation record (/var/log/apt/history.log)
+Start-Date: 2026-12-18 23:23:10
+Commandline: apt-get install -y -q --no-install-recommends docker.io docker-compose-v2
+
+Summary screenshot: ../screenshots/04-ec2-after-stop-start-check.png
+(13:59:42 UTC; cropped to the terminal output, console header removed).
+
+Scope: this confirms the stack on the instance itself. It is not the external
+T1 check from the authorized /32 source, which remains with C2.

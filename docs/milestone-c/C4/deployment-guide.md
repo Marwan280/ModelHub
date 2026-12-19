@@ -52,6 +52,15 @@ Before starting, inspect the effective configuration locally on the host. Confir
 
 Use this sequence to rebuild the deployment on a host that already has Docker Engine, the Compose plugin and Git, and where the C3 EBS volume is mounted at `/mnt/modelhub-data`. Run it as the `ubuntu` user from the instance shell.
 
+On a new Ubuntu 24.04 host, install Docker Engine and the Compose plugin from the Ubuntu archive first. This is the install command recorded in the instance's apt history on December 18. The Ubuntu package enables the Docker service at boot, which the `unless-stopped` restart policy relies on. [Install record](evidence/ec2-post-restart-check.txt)
+
+```sh
+sudo apt-get update
+sudo apt-get install -y -q --no-install-recommends docker.io docker-compose-v2
+systemctl is-enabled docker
+sudo docker compose version
+```
+
 The deployed revision `3e739c3` will be on GitHub only after the C4 branch is published with team approval. Until then, use the Git bundle path described above. After publication, clone the repository and check out the C4 branch or the merged `main`.
 
 ```sh
@@ -145,7 +154,7 @@ sudo docker compose -f compose.yaml -f compose.ec2.yaml ps
 
 If either service is missing or unhealthy, run the storage check and then `up -d --wait --wait-timeout 180`. Compose applies the `service_healthy` dependency during `up`. Automatic restarts by the Docker daemon after boot rely on the restart policy instead.
 
-Containers stopped with `compose stop` before the EC2 stop stay stopped after boot, because `unless-stopped` respects a manual stop. Use `up -d --wait` to bring them back. `docker compose start` does not accept `--wait`. The C3 stop/start test hit this error and started the containers manually instead. [C3 screenshot](../C3/screenshots/21-compose-start-wait-flag-error.png)
+Containers stopped with `compose stop` before the EC2 stop stay stopped after boot, because `unless-stopped` respects a manual stop. Use `up -d --wait` to bring them back. `docker compose start` does not accept `--wait`. The C3 stop/start test hit this error and started the containers manually instead. [C3 screenshot](../C3/screenshots/21-compose-start-wait-flag-error.png) A later read-only check confirmed both services healthy, HTTP `200` on the host, and the same C4 rows after that restart. [Post-restart check](evidence/ec2-post-restart-check.txt)
 
 ## Troubleshooting on EC2
 
