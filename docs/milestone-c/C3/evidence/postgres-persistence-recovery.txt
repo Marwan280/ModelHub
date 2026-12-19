@@ -1,0 +1,59 @@
+ModelHub C3 PostgreSQL persistence and snapshot recovery
+Date: 2026-12-19
+Instance: modelhub-ec2 (i-0b698b3dd4f5bb49d), us-east-1a
+PostgreSQL: 16.16
+
+Selected terminal and AWS console results transcribed from the test captures.
+
+T3: EC2 stop/start
+
+Before stopping EC2, the project query returned two demo runs. Docker stopped
+the app and database containers. The last PostgreSQL log line was:
+
+2026-12-19 11:46:33.958 UTC [1] LOG:  database system is shut down
+
+After the EC2 start, findmnt --mountpoint /mnt/modelhub-data returned:
+
+TARGET             SOURCE        FSTYPE OPTIONS
+/mnt/modelhub-data /dev/nvme1n1  ext4   rw,relatime
+
+lsblk -o PATH,FSTYPE,MOUNTPOINTS,SERIAL showed /dev/nvme1n1 mounted at
+/mnt/modelhub-data with serial vol0b1fa1e0d08a2b20a, matching the original EBS
+volume vol-0b1fa1e0d08a2b20a. After the database container was started,
+pg_isready returned:
+
+127.0.0.1:5432 - accepting connections
+
+T5: EBS snapshot recovery
+
+Snapshot snap-09aa2c0f03c1f30fb was taken from the 10 GiB data volume while EC2
+was stopped. The restored volume, vol-0e4044c72f4e66563, appeared in lsblk as
+/dev/nvme2n1 with ext4 and serial vol0e4044c72f4e66563. It was mounted at
+/mnt/modelhub-recovery for the isolated modelhub-c3-restore container.
+
+2026-12-19 12:09:11.229 UTC [9] LOG:  database system was shut down at 2026-12-19 11:46:33 UTC
+2026-12-19 12:09:11.250 UTC [1] LOG:  database system is ready to accept connections
+
+The recovered rows were queried with:
+
+sudo docker exec -it modelhub-c3-restore psql -X -U modelhub -d modelhub
+
+The EC2 console confirmed that the restored test volume was detached after
+verification.
+
+Comparison query and results
+
+SELECT p.id AS project_id, e.id AS run_id, e.name,
+       e.accuracy, e.f1_score, e.loss
+FROM projects p
+JOIN experiments e ON e.project_id = p.id
+WHERE p.name = 'ModelHub C4 Persistence Demo'
+ORDER BY e.id;
+
+The baseline, post-start, and restored queries each returned the same two rows.
+Columns below are separated by |. The empty f1_score fields match the psql
+display in the captures.
+
+project_id | run_id | name | accuracy | f1_score | loss
+7e3507ff99d3446fa6bf3904b7b08b2e | 089dca677ae446a58eeaf1efa947b468 | C4 tuned classifier | 0.91 | | 0.29
+7e3507ff99d3446fa6bf3904b7b08b2e | cfbfcb0d45e342b19d834a16a159c151 | C4 baseline classifier | 0.82 | | 0.48
