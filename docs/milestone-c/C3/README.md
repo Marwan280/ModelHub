@@ -70,4 +70,4 @@ The EC2 console confirmed that the restored test volume `vol-0e4044c72f4e66563` 
 | T5 restore and query | [Restored volume identified in Ubuntu](screenshots/24-restored-volume-identified.png) · [Both rows returned by the isolated PostgreSQL container](screenshots/25-postgres-rows-from-restored-volume.png) |
 | Cleanup | [EC2 console confirms the restored volume was detached](screenshots/26-restored-volume-detached.png) |
 
-The December 18 AWS screenshots are excerpts from the original captures, with account login details and the presigned URL excluded.
+AWS console screenshots are excerpts from the original captures. The shared evidence excludes the console sign-in banner and the presigned URL.

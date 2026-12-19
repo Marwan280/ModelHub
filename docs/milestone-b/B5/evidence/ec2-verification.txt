@@ -1,0 +1,33 @@
+B5 – EC2 Read-Only Verification Evidence
+
+Date: December 18, 2026
+Executed by: Marwan Hossam
+AWS Account: ModelHub owner's Learner Lab account
+Region: us-east-1
+
+**Command executed:**
+
+```bash
+aws ec2 describe-instances --region us-east-1 --instance-ids i-0b698b3dd4f5bb49d --query "Reservations[].Instances[].{AZ:Placement.AvailabilityZone,InstanceId:InstanceId,State:State.Name,Type:InstanceType}" --output table
+```
+
+**Verified output:**
+
+| Field | Result |
+|---|---|
+| Availability Zone | us-east-1a |
+| Instance ID | i-0b698b3dd4f5bb49d |
+| State | running |
+| Instance Type | t3.small |
+
+**Verification result:**
+
+The read-only EC2 query completed successfully from the ModelHub owner's AWS Academy Learner Lab account.
+
+The instance was found in the expected region and its current state was confirmed as running.
+
+**Important account note:**
+
+This EC2 instance belongs to the ModelHub owner's AWS account (156916704790), not the B5 contributor's Learner Lab account. The contributor independently verified their own AWS CLI identity and region.
+
+**Evidence source:** Output shared directly by Marwan Hossam on December 18, 2026.
