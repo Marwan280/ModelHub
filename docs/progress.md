@@ -8,8 +8,8 @@
 | 4. Local testing and persistence | Complete | Verified that a saved experiment remained available after the Compose containers were recreated. |
 | 5. AWS VPC and networking | Complete | Configured the custom VPC, subnets, route tables, Internet Gateway and security group. [B3 network evidence](milestone-b/B3/README.md#network-configuration) |
 | 6. AWS EC2 setup | Complete | Launched EC2 in the public subnet, verified status checks, and authenticated over SSH. [B3 EC2 evidence](milestone-b/B3/README.md#ec2-configuration-and-access) |
-| 7. Milestone B verification | Planned | Rehearse the local demo and collect Docker and EC2/VPC evidence, lab restrictions and technical risks. |
-| Milestone C cloud integration | Planned | Connect EBS, S3 and IAM, then document AWS CLI operations, recovery and costs. Review the optional AI Agent with the team. |
+| 7. Milestone B verification | Local B6 rehearsal passed | [Rehearsal results](milestone-b/B6/README.md) and [B1?B6 evidence index](milestone-b/README.md). Dedicated B1 handoff and team review are pending. |
+| Milestone C cloud integration | In progress | [C2 network tests](milestone-c/C2/README.md), [C3 storage and recovery](milestone-c/C3/README.md), and [C4 deployment](milestone-c/C4/README.md) are recorded. Final operations and submission evidence is tracked in the [Milestone C index](milestone-c/README.md). |
 
 ## Phase 1 verification
 

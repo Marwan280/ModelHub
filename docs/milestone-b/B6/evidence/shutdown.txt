@@ -1,0 +1,17 @@
+B6 shutdown at 2026-12-18T16:21:28.6681187+02:00
+COMMAND: docker compose -p modelhub-b6-20261218 down
+ Container modelhub-b6-20261218-app-1 Stopping
+ Container modelhub-b6-20261218-app-1 Stopped
+ Container modelhub-b6-20261218-app-1 Removing
+ Container modelhub-b6-20261218-app-1 Removed
+ Container modelhub-b6-20261218-db-1 Stopping
+ Container modelhub-b6-20261218-db-1 Stopped
+ Container modelhub-b6-20261218-db-1 Removing
+ Container modelhub-b6-20261218-db-1 Removed
+ Network modelhub-b6-20261218_default Removing
+ Network modelhub-b6-20261218_default Removed
+Exit code: 0
+COMMAND: docker volume inspect --format {{.Name}} modelhub-b6-20261218_postgres-data
+modelhub-b6-20261218_postgres-data
+COMMAND: docker compose -p modelhub-b6-20261218 ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS

@@ -1,0 +1,66 @@
+Browser tab: 2, Title: "B6 synthetic classifier · ModelHub", URL: "http://localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a".
+1 AXWebArea B6 synthetic classifier · ModelHub, URL: localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a
+	2 link Description: Skip to content, Value: localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a#main
+	3 container
+		4 link Description: ModelHub, Value: localhost:18086/
+		5 container sidebar-content
+			6 container Main navigation
+				7 link Description: Overview, Value: localhost:18086/
+				8 link Description: Projects, Value: localhost:18086/projects
+				9 link Description: Experiments, Value: localhost:18086/experiments
+				10 link Description: Compare Runs, Value: localhost:18086/compare
+				11 link Description: Artifacts, Value: localhost:18086/artifacts
+			12 text Local workspace
+			13 text Saved in PostgreSQL
+	14 container
+		15 container Breadcrumb
+			16 link Description: Workspace, Value: localhost:18086/
+			17 link Description: Experiments, Value: localhost:18086/experiments
+			18 text B6 synthetic classifier
+		19 link Description: Open project, Value: localhost:18086/projects/124fb454d33443c0bf84dcd28dc46f04
+	20 container main
+		21 heading B6 synthetic classifier, Value: 1
+			22 text B6 synthetic classifier
+		23 container
+			24 text Synthetic CNN · ModelHub B6 Demo 2026-12-18 ·  Dec 18, 2026
+		25 link Description: Edit experiment, Value: localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a/edit
+		26 container Evaluation metrics
+			27 heading Evaluation metrics, Value: 2, ID: run-results
+				28 text Evaluation metrics
+			29 definition list
+				30 container Accuracy
+					31 text Accuracy
+				32 text 87.0%
+				33 container Precision
+					34 text Precision
+				35 text 86.0%
+				36 container Recall
+					37 text Recall
+				38 text 84.0%
+				39 container F1-score
+					40 text F1-score
+				41 text 85.0%
+				42 container Loss
+					43 text Loss
+				44 text 0.33
+			45 text A dash indicates an unrecorded value.
+		46 container Hyperparameters
+			47 heading Hyperparameters, Value: 2, ID: run-settings
+				48 text Hyperparameters
+			49 definition list
+				50 container Learning rate
+					51 text Learning rate
+				52 text 0.001
+				53 container Batch size
+					54 text Batch size
+				55 text 32
+				56 container Epochs
+					57 text Epochs
+				58 text 10
+		59 container Notes
+			60 heading Notes, Value: 2, ID: run-notes
+				61 text Notes
+			62 text Synthetic metrics for save and retrieve verification
+		63 link Description: Delete experiment, Value: localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a/delete
+
+The focused UI element is 1 AXWebArea B6 synthetic classifier · ModelHub, URL: localhost:18086/experiments/343e64c1cc994806a63e3e10b195354a
