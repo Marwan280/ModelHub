@@ -145,6 +145,8 @@ sudo docker compose -f compose.yaml -f compose.ec2.yaml ps
 
 If either service is missing or unhealthy, run the storage check and then `up -d --wait --wait-timeout 180`. Compose applies the `service_healthy` dependency during `up`. Automatic restarts by the Docker daemon after boot rely on the restart policy instead.
 
+Containers stopped with `compose stop` before the EC2 stop stay stopped after boot, because `unless-stopped` respects a manual stop. Use `up -d --wait` to bring them back. `docker compose start` does not accept `--wait`. The C3 stop/start test hit this error and started the containers manually instead. [C3 screenshot](../C3/screenshots/21-compose-start-wait-flag-error.png)
+
 ## Troubleshooting on EC2
 
 | Symptom | Likely cause | Check and fix |
@@ -156,6 +158,7 @@ If either service is missing or unhealthy, run the storage check and then `up -d
 | The db log reports wrong ownership or permission denied on the data directory | `/mnt/modelhub-data/postgres` is not owned by `70:70` with mode `0700`. | Inspect it with `sudo stat`. Change ownership only on that directory, and coordinate first if it contains data. |
 | The app stays `starting` or `unhealthy` | The database is not ready, or Alembic or Gunicorn failed. | Run `ps -a` and `logs --tail 100 app db` with both Compose files. |
 | `curl http://127.0.0.1/` returns `200` on the host, but the public address times out | The client is outside the `/32` source in the security group, or the public IPv4 changed after a stop/start. | Check the current public IPv4 in the console, then verify from the approved source with the C2 owner. Do not widen the security group without agreement. |
+| `unknown flag: --wait` | `--wait` was passed to `compose start`, which does not support it. | Use `compose up -d --wait --wait-timeout 180` with both Compose files. |
 | Services are missing after an EC2 restart | The Docker daemon or the EBS mount was not ready at boot. | Run `systemctl status docker` and `findmnt`, then the storage check and `up -d --wait`. |
 
 ## Container storage, Docker volumes and EBS

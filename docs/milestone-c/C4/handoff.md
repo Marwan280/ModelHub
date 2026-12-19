@@ -4,7 +4,7 @@ Draft messages based on December 19, 2026 verification.
 
 ## Ghada Hamdy
 
-C4 is running on the existing EBS volume. The EC2 `postgres:16-alpine` image and the live PostgreSQL process both report `postgres` UID/GID `70:70`. After verifying the directory was empty, C4 applied `70:70` and `0700` to the data directory. Docker reports a live bind from `/mnt/modelhub-data/postgres` to `/var/lib/postgresql/data`. Two demo records survived app restart and full container recreation with identical database output. The stack is ready to coordinate the remaining EC2 stop/start portion of T3 and the T5 snapshot recovery. [Live mount](evidence/ec2-deployment.txt) · [Recreation evidence](evidence/ec2-persistence.txt)
+C4 is running on the existing EBS volume. The EC2 `postgres:16-alpine` image and the live PostgreSQL process both report `postgres` UID/GID `70:70`. After verifying the directory was empty, C4 applied `70:70` and `0700` to the data directory. Docker reports a live bind from `/mnt/modelhub-data/postgres` to `/var/lib/postgresql/data`. Two demo records survived app restart and full container recreation with identical database output. The stack was ready for the EC2 stop/start portion of T3 and the T5 snapshot recovery, and Ghada completed both on December 19 (see the C3 README). [Live mount](evidence/ec2-deployment.txt) · [Recreation evidence](evidence/ec2-persistence.txt)
 
 ## Marwan Hossam
 

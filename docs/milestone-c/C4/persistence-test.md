@@ -31,4 +31,4 @@ The app-only restart retained both container IDs. Full recreation replaced both 
 
 [Actual persistence evidence](evidence/ec2-persistence.txt) · [Comparison after recreation](screenshots/03-ec2-comparison-after-recreation.png) · [Screenshot provenance](evidence/screenshot-provenance.txt)
 
-The remaining C3 T3 EC2 stop/start check and T5 snapshot recovery remain with Ghada. The existing security group allows TCP 80 from the approved `/32`. Public HTTP timed out from this workstation and still needs verification from the approved source.
+Ghada later completed the EC2 stop/start portion of T3 and the T5 snapshot recovery with these same rows. The project ID, run IDs and values matched after the restart and from the restored volume. [C3 persistence and recovery evidence](../C3/evidence/postgres-persistence-recovery.txt) The existing security group allows TCP 80 from the approved `/32`. Public HTTP timed out from this workstation and still needs verification from the approved source.
