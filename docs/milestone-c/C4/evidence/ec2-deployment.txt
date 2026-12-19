@@ -1,0 +1,45 @@
+ModelHub C4 EC2 deployment | 2026-12-19
+Selected readings recorded through AWS Systems Manager Session Manager.
+Deployed checkout: 3e739c35a0ed0aef0b84a1c8b6fd09b7c0a3609b (detached HEAD)
+C3 merge included: c18c4a280a8fba5b65f5c397cd5a688a1b3ec312
+Git bundle verification: /home/ubuntu/ModelHub-C4/.git/c4-deploy.bundle is okay
+HEAD is now at 3e739c3 Merge remote-tracking branch 'origin/main' into feature/C4-ec2-deployment
+
+Instance: modelhub-ec2 / i-0b698b3dd4f5bb49d / us-east-1a
+Storage: /dev/nvme1n1 / vol-0b1fa1e0d08a2b20a / ext4
+Mounted: /mnt/modelhub-data UUID f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9
+findmnt --verify: Success, no errors or warnings detected
+Docker Engine 29.1.3
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+
+Image inspection command:
+docker run --rm --tmpfs /var/lib/postgresql/data --entrypoint id postgres:16-alpine postgres
+uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)
+postgres@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+Before PGDATA mode=755 owner=0:0 (empty)
+After PGDATA mode=700 owner=70:70
+EBS marker mode=644 owner=0:0
+Environment file mode=600 owner=ubuntu
+C4_EFFECTIVE_CONFIG_PASS HTTP 80 -> 8000; PGDATA bind; no DB host port; health gate
+
+C4 service=app status=healthy host-ports={"8000/tcp":[{"HostIp":"0.0.0.0","HostPort":"80"}]} restart=unless-stopped
+Uid: 999 999 999 999
+Gid: 999 999 999 999
+C4 service=db status=healthy host-ports={} restart=unless-stopped
+Uid: 70 70 70 70
+Gid: 70 70 70 70
+bind /mnt/modelhub-data/postgres /var/lib/postgresql/data true
+bind /mnt/modelhub-data/.modelhub-ebs-id /run/modelhub-ebs-id false
+Alembic current revision: 4a1f02b3c710 (head)
+PostgreSQL server version: 16.16
+
+app-1 | INFO [alembic.runtime.migration] Running upgrade -> 4a1f02b3c710, Create projects and experiments.
+app-1 | [2026-12-19 10:42:31 +0000] [1] [INFO] Starting gunicorn 27.0.1
+app-1 | [2026-12-19 10:42:31 +0000] [8] [INFO] Booting worker with pid: 8
+db-1 | 2026-12-19 10:42:25.203 UTC [1] LOG: database system is ready to accept connections
+EC2 loopback HTTP status=200
+
+C4_SG modelhub-ec2-sg [(80, 80, ['32']), (22, 22, ['32'])]
+External probe from the verification workstation: TCP 80 and 22 timed out. curl reported HTTP 000 for port 80.
+The live workflow used HTTP on the EC2 host through the authorized Session Manager shell.
+The public IP and security group source addresses are omitted. No security group rules were changed.

@@ -1,5 +1,18 @@
 # Milestone B evidence
 
+Ahmed Kamel prepared the B6 rehearsal on December 18, 2026. This index also links the evidence already merged when the B6 package was integrated. [B6 rehearsal and reproducible runbook](B6/README.md) · [Restrictions, risks and missing inputs](B6/risks-and-gaps.md) · [Member contributions](../contributions.md).
+
+| Responsibility | Consolidated status and evidence |
+| --- | --- |
+| B1 — Yehia Mohamed | Missing dedicated B1 handoff; [proposal](../milestone-a/ModelHub_Milestone_1_Proposal.pdf) is the available reference input for B1. |
+| B2 — Bassem Ayman | Existing verification dated 2026-12-17; [local demo evidence](B2/README.md). |
+| B3 — Marwan Hossam | Existing verification dated 2026-12-17; [VPC/EC2](B3/README.md) and [SSH record](B3/evidence/ssh-verification.txt). [Later C2 live checks](../milestone-c/C2/README.md) are recorded separately. |
+| B4 — Ghada Hamdy | Report dated 2026-12-18; [IAM/storage handoff](B4/README.md), [report](B4/ModelHub-B4-IAM-and-Storage-Report-Revised.pdf), [restrictions/checklist](B4/ModelHub-B4-Requirement-Checklist.md). [C3 workload tests and storage evidence](../milestone-c/C3/README.md) followed in Milestone C. |
+| B5 — Ahmed El Sayed | [B5 CLI checks, repeatable command, initial cost estimate and shutdown checklist](B5/README.md) were merged in PR #4. |
+| B6 — Ahmed Kamel | [Local rehearsal passed](B6/README.md). Team review date and attendance are pending. |
+
+## Preserved earlier evidence
+
 | Stage | Repository evidence |
 | --- | --- |
 | B2 local Docker Compose run | [Verification, demo screenshots, test results, and B3 handoff](B2/README.md) |

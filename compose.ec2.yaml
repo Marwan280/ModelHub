@@ -1,0 +1,39 @@
+# Apply after compose.yaml on the ModelHub EC2 host.
+name: modelhub-ec2
+
+services:
+  app:
+    ports: !override
+      - "0.0.0.0:80:8000"
+
+  db:
+    environment:
+      MODELHUB_EBS_UUID: ${MODELHUB_EBS_UUID:?Set the verified EBS filesystem UUID in .env}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        marker=/run/modelhub-ebs-id
+        if [ ! -f "$$marker" ] ||
+           [ "$$(cat "$$marker")" != "$$MODELHUB_EBS_UUID" ] ||
+           [ "$$(stat -c %d "$$marker")" != "$$(stat -c %d "$$PGDATA")" ]; then
+          echo "Expected ModelHub EBS filesystem is unavailable; refusing to start PostgreSQL." >&2
+          exit 1
+        fi
+        exec docker-entrypoint.sh "$$@"
+      - modelhub-ebs-guard
+    command: ["postgres"]
+    volumes: !override
+      - type: bind
+        source: /mnt/modelhub-data/postgres
+        target: /var/lib/postgresql/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/modelhub-data/.modelhub-ebs-id
+        target: /run/modelhub-ebs-id
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes: !reset {}

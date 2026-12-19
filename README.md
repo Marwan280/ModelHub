@@ -41,6 +41,10 @@ docker compose up -d --wait --wait-timeout 120
 
 Run the first command when you finish and the second when you want to resume. Compose keeps the named PostgreSQL volume. If you started with `-p <project>`, use the same project name for shutdown and startup so Compose reuses its volume.
 
+## Deploy on AWS EC2
+
+The EC2 deployment layers [compose.ec2.yaml](compose.ec2.yaml) over `compose.yaml`. It publishes the app on host port 80 and stores PostgreSQL data on a separate EBS volume through a bind mount. A startup guard refuses to start PostgreSQL when that volume is missing. Follow the [C4 EC2 deployment guide](docs/milestone-c/C4/deployment-guide.md) for the fresh-clone steps, safe shutdown and EC2 troubleshooting. The [Milestone C evidence index](docs/milestone-c/README.md) links to the AWS results.
+
 ## Troubleshooting
 
 | Symptom | What to check |

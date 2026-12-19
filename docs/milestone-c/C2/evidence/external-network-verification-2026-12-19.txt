@@ -1,0 +1,25 @@
+ModelHub C2 external network verification
+December 19, 2026 (UTC) · us-east-1 · i-0b698b3dd4f5bb49d
+Source: external Windows workstation. Public and source addresses withheld.
+
+Baseline at 18:32 UTC
+EC2 instance running. modelhub-ec2-sg showed exactly two inbound rules: SSH and HTTP, both scoped to /32.
+The workstation was outside both configured sources. TCP 80, 22 and 5432 timed out.
+The comparison request failed before HTTP was approved for this workstation.
+
+Controlled test at 18:41:36 UTC
+Added one temporary HTTP TCP 80 rule for the workstation's exact IPv4 /32.
+The console showed the target running, 3/3 EC2 status checks passed, and modelhub-ec2-sg attached.
+From the same source to the same public EC2 address:
+- TCP 80 expected to connect; connected.
+- TCP 22 expected to fail because the source falls outside the SSH rule; timed out.
+- TCP 5432 expected to fail; timed out.
+Method: Windows TCP client with a bounded connection wait for each port.
+External HTTP GET /compare for the recorded C4 demo project and both saved runs returned HTTP 200.
+The response contained the baseline and tuned classifiers and both expected accuracies (82.0%, 91.0%).
+This read-only external check did not create replacement records. C4 contains the original create workflow.
+
+Cleanup at 18:42:25 UTC
+Removed only the temporary HTTP /32 rule and saved the remaining two.
+Console confirmed modelhub-ec2-sg again showed its original HTTP and SSH inbound rules.
+The temporary source was absent. No SSH rule or database configuration was changed.
