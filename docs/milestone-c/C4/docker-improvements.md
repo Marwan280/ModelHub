@@ -2,8 +2,8 @@
 
 ## Runtime improvements
 
-- The [application Dockerfile](../../../Dockerfile) launches Alembic and Gunicorn as `modelhub`. The app process therefore runs without container root privileges. The [B2 lifecycle output](../../milestone-b/B2/evidence/lifecycle.txt) records an effective UID of `999` for Gunicorn. The live C4 process UID will be recorded during deployment.
-- [Compose](../../../compose.yaml) uses `depends_on` with `condition: service_healthy`. PostgreSQL must pass its readiness probe before Compose starts the application and its migrations. The [EC2 override](../../../compose.ec2.yaml) inherits that dependency and the service health checks.
+- The [application Dockerfile](../../../Dockerfile) launches Alembic and Gunicorn as `modelhub`. The app process therefore runs without container root privileges. On EC2, its effective UID and GID were both `999`. The PostgreSQL process ran as `70:70`. [EC2 process evidence](evidence/ec2-deployment.txt)
+- [Compose](../../../compose.yaml) uses `depends_on` with `condition: service_healthy`. PostgreSQL must pass its readiness probe before Compose starts the application and its migrations. The [EC2 override](../../../compose.ec2.yaml) inherits the dependency and health checks. PostgreSQL reported that it was ready at `10:42:25 UTC`, and Gunicorn started at `10:42:31 UTC` after Alembic ran. [EC2 startup evidence](evidence/ec2-deployment.txt)
 
 ## Measured local build time
 
@@ -23,6 +23,23 @@ Repeat the final command three times. Compose configuration requires local value
 | Cached runs | 1.002, 1.150, 1.168 |
 | Cached median | 1.150 |
 
-The no-cache build took **13.71 times** as long as the median cached build in this run. Dependency downloads, daemon state and host workload can change the timings. These measurements apply to the local environment. The EC2 build comparison is pending.
+The no-cache build took **13.71 times** as long as the median cached build in this local run. Dependency downloads, daemon state and host workload can change the timings.
 
 Base image digest `sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b`. [Raw local measurements](evidence/local-build-measurement.txt)
+
+## Measured EC2 build time
+
+On `modelhub-ec2` (`t3.small`, Ubuntu 24.04 LTS, Engine 29.1.3, Compose 2.40.3), the same revision and pre-pulled Python base were used with both Compose files. Wall-clock duration in milliseconds was calculated from `date +%s%N` immediately before and after each app-only build.
+
+```sh
+docker compose --progress plain -f compose.yaml -f compose.ec2.yaml build --no-cache app
+docker compose --progress plain -f compose.yaml -f compose.ec2.yaml build app
+```
+
+| Build | Elapsed time |
+| --- | ---: |
+| No-cache build | 13.124 s |
+| Cached runs | 0.613 s, 0.637 s, 0.643 s |
+| Cached median | 0.637 s |
+
+The no-cache build took **20.60 times** the median cached build. This comparison covers image builds on one host with the same pre-pulled base, including dependency fetches and image export. It does not measure Flask or PostgreSQL startup latency. [Raw EC2 measurements](evidence/ec2-build-measurement.txt)

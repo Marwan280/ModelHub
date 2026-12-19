@@ -1,0 +1,15 @@
+Screenshot provenance | 2026-12-19
+The EC2 shell retrieved these read-only pages over HTTP from 127.0.0.1 after container recreation.
+C4PAGE project 200 0e6166d00fd048b095c0870dcb0fac9e906ae105d995d3b67bf00ce1951687fb
+C4PAGE run 200 629caf4bb6540ae84fbf46cdca63a5cef96cc36a1abd54819f78216ccd6db7d0
+C4PAGE comparison 200 b328e6d26ee6a91db6bfdaa8c2ea807fd09939f7b3376ae4f5f335f601dcc668
+C4ASSET css/main.css 27c07fc3fdb04aae6c65221b4f3e007287880b6a47b9d31b98e581803d7cf421
+C4ASSET js/main.js 1b6610707d395058b30299bb02b816831a9f0c3f3b28b9364c08d365194e5f53
+C4ASSET assets/favicon.svg 5a3a4b0832bf61bcfa85d568c48b1350ce1082c087b7147d9927fb61c9a47616
+C4ARCHIVE_SHA256 304e464260311ce63badb0c6bb65abe11d2c3da87a6cb20254dd1009eb185418
+
+Chrome 147.0.7727.116 rendered the exact captured response bodies offline. The renderer
+verified each HTML response hash and that the checked-out static files matched the
+bytes served by EC2. The comparison render was checked for both run names and the
+reported Accuracy and Loss values. These images show the EC2-generated UI and do
+not demonstrate a browser connection to the public EC2 address.

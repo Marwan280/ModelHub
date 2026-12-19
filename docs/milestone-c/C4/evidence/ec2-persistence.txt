@@ -1,0 +1,37 @@
+ModelHub C4 persistence | 2026-12-19
+Selected EC2 terminal output. Synthetic data only.
+
+GET /projects/new -> 200
+POST /projects/new -> 303
+POST /experiments/new -> 303 (baseline)
+POST /experiments/new -> 303 (tuned)
+GET /projects/7e3507ff99d3446fa6bf3904b7b08b2e -> 200
+GET /experiments/cfbfcb0d45e342b19d834a16a159c151 -> 200
+GET /experiments/089dca677ae446a58eeaf1efa947b468 -> 200
+GET /compare with both run IDs and metric=accuracy -> 200
+C4_HTTP_CHECK_PASS baseline=82.0% loss=0.48; tuned=91.0% loss=0.29
+
+C4 BEFORE app=6368787adbdf853ef548ec7c8a9d6704deec819590300ed376c439bea73ad774 db=1384801173fb771aabd08b9f52e661e086b79698d6cdada79c29dad2d999dd6a
+PostgreSQL rows (project ID | experiment ID | name | accuracy | loss):
+7e3507ff99d3446fa6bf3904b7b08b2e|cfbfcb0d45e342b19d834a16a159c151|C4 baseline classifier|0.82|0.48
+7e3507ff99d3446fa6bf3904b7b08b2e|089dca677ae446a58eeaf1efa947b468|C4 tuned classifier|0.91|0.29
+
+App-only restart retained both container IDs and passed the HTTP checks.
+C4_APP_RESTART_PASS
+Container modelhub-ec2-db-1 Recreated
+Container modelhub-ec2-app-1 Recreated
+Container modelhub-ec2-db-1 Healthy
+Container modelhub-ec2-app-1 Healthy
+C4 AFTER app=7d0030ec0ef79d8724af72da520b9419709e94fbe6d360981231fb8d64949440 db=dafe3ff15a89b7524dbd50cb051415cfb1ca2855c844cbbbae06e5862fdefeff
+
+PostgreSQL rows after recreation:
+7e3507ff99d3446fa6bf3904b7b08b2e|cfbfcb0d45e342b19d834a16a159c151|C4 baseline classifier|0.82|0.48
+7e3507ff99d3446fa6bf3904b7b08b2e|089dca677ae446a58eeaf1efa947b468|C4 tuned classifier|0.91|0.29
+cmp of the ordered SQL output passed.
+bind /mnt/modelhub-data/.modelhub-ebs-id /run/modelhub-ebs-id
+bind /mnt/modelhub-data/postgres /var/lib/postgresql/data
+C4_HTTP_CHECK_PASS baseline=82.0% loss=0.48; tuned=91.0% loss=0.29
+db-1 | PostgreSQL Database directory appears to contain a database; Skipping initialization
+C4_RECREATE_PERSISTENCE_PASS
+
+No EC2 reboot, snapshot creation, or snapshot restore was performed in this test.

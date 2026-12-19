@@ -1,17 +1,15 @@
 # C4 team handoff
 
-Current state for discussion. Fill in verified EC2 runtime results before sending the completed handoff.
+Draft messages based on December 19, 2026 verification.
 
 ## Ghada Hamdy
 
-The C4 override binds /mnt/modelhub-data/postgres to /var/lib/postgresql/data and guards PostgreSQL startup against a missing or mismatched EBS filesystem. The local postgres:16-alpine image reports postgres UID:GID 70:70. Confirm the actual EC2 image identity before applying ownership and mode 0700 to the verified empty directory. The live bind inspection and persistence result are pending. Coordinate T3 EC2 stop/start and T5 recovery once a verified record exists on the EBS-backed deployment.
+C4 is running on the existing EBS volume. The EC2 `postgres:16-alpine` image and the live PostgreSQL process both report `postgres` UID/GID `70:70`. After verifying the directory was empty, C4 applied `70:70` and `0700` to the data directory. Docker reports a live bind from `/mnt/modelhub-data/postgres` to `/var/lib/postgresql/data`. Two demo records survived app restart and full container recreation with identical database output. The stack is ready to coordinate the remaining EC2 stop/start portion of T3 and the T5 snapshot recovery. [Live mount](evidence/ec2-deployment.txt) · [Recreation evidence](evidence/ec2-persistence.txt)
 
 ## Marwan Hossam
 
-The C4 override maps HTTP port 80 to the app and keeps PostgreSQL on the Compose network. Once the live service check passes, share the current address through the approved team channel and confirm readiness for C2 network boundary verification.
+The EC2 stack serves HTTP on port `80`, and Docker publishes no PostgreSQL port on the host. The test workstation timed out on the public endpoint. Existing HTTP ingress is scoped to the approved `/32`. Verify the endpoint from that source for the network boundary check. The current public address is shared separately through the approved team channel. [Runtime and ingress evidence](evidence/ec2-deployment.txt)
 
 ## Ahmed Kamel
 
-The local Compose regression and 30 pytest tests passed. The C4 evidence directory contains the recorded local results. EC2 T1 demo and T2 runtime verification, live persistence and deployment screenshots remain pending until the approved Learner Lab session is restored.
-
-[Local verification](evidence/local-verification.txt) · [Deployment guide](deployment-guide.md)
+C4 deployment guide, Docker measurements and evidence are indexed under `docs/milestone-c/C4/`. T2 passed on EC2. The T1 create, retrieve and compare workflow passed from the EC2 host over HTTP. External T1 browser access remains unverified from the approved client source. The same two PostgreSQL rows survived container recreation. The Docker evidence covers non-root execution, database-health startup ordering and an EC2 no-cache build of `13.124 s` versus a `0.637 s` cached median. The 30 local PostgreSQL tests passed. Screenshots were rendered offline from captured EC2 HTTP responses. [C4 index](README.md) · [Docker comparison](docker-improvements.md)

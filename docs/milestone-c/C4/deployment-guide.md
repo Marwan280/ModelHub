@@ -15,7 +15,7 @@ sudo findmnt --verify
 sudo sh scripts/check-ec2-storage.sh "$MODELHUB_EBS_UUID"
 ```
 
-Use the filesystem UUID from C3 as MODELHUB_EBS_UUID. The check requires an explicit ext4 mount at /mnt/modelhub-data and verifies that the PostgreSQL directory resolves to the expected filesystem.
+Set the shell variable `MODELHUB_EBS_UUID` to the filesystem UUID from C3. The check requires an explicit ext4 mount at `/mnt/modelhub-data` and verifies that the PostgreSQL directory resolves to the expected filesystem. [Actual mount and regular boot mount configuration](evidence/ec2-deployment.txt)
 
 ## Prepare the PostgreSQL directory
 
@@ -29,13 +29,13 @@ sudo stat -c 'mode=%a uid:gid=%u:%g' /mnt/modelhub-data/postgres
 sudo find /mnt/modelhub-data/postgres -mindepth 1 -maxdepth 1 -printf '%f\n'
 ```
 
-The C3 handoff assigns deployment ownership and permissions to C4. If the directory is empty, set its owner and group to the numeric IDs returned by the EC2 image and set mode 0700. Apply ownership to the directory itself. If it contains data, record its PG_VERSION and ownership, then coordinate with Ghada before changing the directory or starting PostgreSQL.
+The C3 handoff assigns deployment ownership and permissions to C4. The EC2 image reported `postgres` UID/GID `70:70`. On this deployment the directory was empty, so ownership was set to `70:70` with mode `0700`. Apply ownership to the directory itself. If it contains data, record its `PG_VERSION` and ownership, then coordinate with Ghada before changing the directory or starting PostgreSQL.
 
 After the mount check passes, place a root-owned marker named .modelhub-ebs-id in /mnt/modelhub-data. Its entire contents are the verified filesystem UUID followed by a newline. Keep it outside the PostgreSQL directory so a fresh PostgreSQL cluster can initialize. Verify an existing marker rather than rewriting it. The Compose guard checks this marker and verifies it resides on the same filesystem as PGDATA each time the database container starts, including automatic restarts.
 
 ## Validate and start Compose
 
-Deploy a known C4 revision. Keep the approved Git branch workflow separate from deploying what is available locally. When pushing is held, transfer a Git bundle using the authorized host session and verify the checked-out SHA before building.
+Deploy a known C4 revision. C4 checked out `3e739c35a0ed0aef0b84a1c8b6fd09b7c0a3609b` under `/home/ubuntu/ModelHub-C4`. The remote prerequisites were the C3 merge and the previously published C4 configuration commit. The local merge commit was transferred as a Git bundle and verified before building.
 
 Create a host-only .env owned by the deployment user with mode 0600. Supply POSTGRES_PASSWORD, SECRET_KEY and MODELHUB_EBS_UUID. Generate independent local secrets for a new database. Retain the credentials associated with an existing cluster.
 
@@ -50,7 +50,7 @@ Before starting, inspect the effective configuration locally on the host. Confir
 
 ## Verify and preserve data
 
-Check both service health states, migrations, logs, the application response at the authorized HTTP address, and the PostgreSQL mount shown by docker inspect. Record the project and experiment IDs and metrics before and after a non-destructive container recreation. Keep the existing security group and keep PostgreSQL on the Compose network.
+Check both service health states, migrations, logs, the application response at the authorized HTTP address, and the PostgreSQL mount shown by `docker inspect`. Record the project and experiment IDs and metrics before and after a non-destructive container recreation. Keep the existing security group and keep PostgreSQL on the Compose network. The `/32` HTTP rule requires an approved client source for public endpoint verification. [Results on the EC2 host](persistence-test.md)
 
 To pause both services while retaining their containers and EBS data, use docker compose -f compose.yaml -f compose.ec2.yaml stop. Verify the expected filesystem again before resuming with up -d --wait. If the disk is unavailable, restore the intended mount with the C3 owner before resuming. Coordinate any EC2 stop/start or snapshot recovery with Ghada and Marwan.
 

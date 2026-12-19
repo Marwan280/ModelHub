@@ -5,8 +5,8 @@ Record individual contributions using dates and links to commits, pull requests,
 | Date | Team member | Technical contribution | Commit, PR, or evidence |
 | --- | --- | --- | --- |
 | 2026-12-17 | Bassem Ayman (`bassemelmaleh`) | B2. Built and ran an isolated Compose stack, fixed a Gunicorn startup error, recorded two synthetic runs and their persistence, ran the full pytest suite, verified the final demo on localhost:8080, and documented local operation and the B3 handoff. | [B2 evidence and handoff](milestone-b/B2/README.md) |
-
 | 2026-12-17 | Marwan Hossam (`Marwan280`) | B3. Configured the ModelHub VPC, public and private routing and security group, launched the Linux EC2 instance, and verified its health and SSH access. | [B3 evidence and handoff](milestone-b/B3/README.md) |
+| 2026-12-19 | Bassem Ayman (`bassemelmaleh`) | C4. Deployed to the existing EC2 instance, verified the EBS-backed PostgreSQL bind mount and database user, tested container persistence, recorded timed builds, and prepared team handoff notes. | [C4 deployment and evidence](milestone-c/C4/README.md) |
 
 ## AI assistance
 
@@ -15,3 +15,5 @@ AI assistance was used to review the project structure and prepare repository do
 For B2, Codex diagnosed the Gunicorn startup error, made the Dockerfile change, ran the Docker, browser, PostgreSQL, and pytest checks, and drafted the local guide and handoff. The [B2 verification record](milestone-b/B2/README.md) links to the captured outputs.
 
 For B3, Codex guided the AWS setup, assisted with SSH troubleshooting, captured and masked console evidence, verified SSH, and prepared the handoff and evidence index.
+
+For C4, Codex used the authorized Learner Lab session to deploy and verify the EC2 stack, produced the Compose override and mount guard, ran the regression and timing checks, and rendered screenshots from verified EC2 HTTP captures. The [C4 index](milestone-c/C4/README.md) records the results and remaining verification.
