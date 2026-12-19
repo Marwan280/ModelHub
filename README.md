@@ -6,6 +6,8 @@ Built for CSE363 Cloud Computing at Alamein International University.
 
 The [Milestone B evidence index](docs/milestone-b/README.md) includes the B2 local Compose run, synthetic demo, and persistence checks.
 
+The [Milestone C index](docs/milestone-c/README.md) links the architecture, EC2 deployment, network, storage and operations records. The [C6 review package](docs/milestone-c/C6/README.md) consolidates T1–T8, the technical report, presentation script and remaining submission actions.
+
 ![Comparison of two synthetic experiment runs in ModelHub](docs/milestone-b/phase-2/screenshots/01-comparison-before-restart-desktop.png)
 
 ## Quick start
