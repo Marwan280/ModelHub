@@ -8,7 +8,7 @@ C1â€“C5 now contain substantive deliverables. This C6 package reconciles th
 | --- | --- | --- |
 | Test objectives, steps, expected/actual results, owners, source dates and links | [T1â€“T8 matrix](verification-matrix.md) | T1/T2/T3/T4/T5/T6/T8 supported within their recorded scope; T7 partial for unverified script execution |
 | Source inventory, chronology, restrictions and evidence quality | [Evidence review](evidence-review.md), [source manifest](evidence/source-manifest.csv) | Original C1â€“C5 evidence retained and hashed |
-| Technical report with architecture, decisions, measurement and costs | [Editable report](technical-report.md) | Review report; no claim that every acceptance item is complete |
+| Technical report with architecture, decisions, measurement and costs | [Six-page PDF](technical-report.pdf), [editable report](technical-report.md) | Review report; no claim that every acceptance item is complete |
 | Presentation script and exact read-only verification commands | [14-minute demo and rehearsal record](demo-script.md) | Prepared; real attendance/outcome pending |
 | Remaining owner actions and submission access | [Submission checklist](submission-checklist.md) | Named actions and evidence needed to close them |
 | Contributor and AI attribution | [Contribution log](../../contributions.md) | Records source dates and preparation separately |

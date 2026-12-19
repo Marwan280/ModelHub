@@ -1,6 +1,6 @@
 # Milestone C evidence
 
-**C6 review:** 2026-12-19. **Owner source baseline:** `2e2156a0475314a4d68d9e09b19fe8ec7f8793d2`. C1–C5 deliverables are now present. [Consolidated C6 package](C6/README.md) · [T1–T8 results](C6/verification-matrix.md) · [Technical report](C6/technical-report.md) · [14-minute demo](C6/demo-script.md) · [Remaining actions](C6/submission-checklist.md).
+**C6 review:** 2026-12-19. **Owner source baseline:** `2e2156a0475314a4d68d9e09b19fe8ec7f8793d2`. C1–C5 deliverables are now present. [Consolidated C6 package](C6/README.md) · [T1–T8 results](C6/verification-matrix.md) · [Report PDF](C6/technical-report.pdf) / [editable report](C6/technical-report.md) · [14-minute demo](C6/demo-script.md) · [Remaining actions](C6/submission-checklist.md).
 
 | Test coverage | Evidence-review status |
 | --- | --- |
