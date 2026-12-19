@@ -42,4 +42,13 @@ docker compose --progress plain -f compose.yaml -f compose.ec2.yaml build app
 | Cached runs | 0.613 s, 0.637 s, 0.643 s |
 | Cached median | 0.637 s |
 
-The no-cache build took **20.60 times** the median cached build. This comparison covers image builds on one host with the same pre-pulled base, including dependency fetches and image export. It does not measure Flask or PostgreSQL startup latency. [Raw EC2 measurements](evidence/ec2-build-measurement.txt)
+The no-cache build took **20.60 times** the median cached build, which is about 95% less build time. This comparison covers image builds on one host with the same pre-pulled base, including dependency fetches and image export. It does not measure Flask or PostgreSQL startup latency. [Raw EC2 measurements](evidence/ec2-build-measurement.txt)
+
+## What the measurement shows and its limits
+
+The [Dockerfile](../../../Dockerfile) copies `requirements.txt` and runs `pip install` before it copies `app/`, `migrations/` and `run.py`. Docker reuses a cached layer while that step's inputs are unchanged. The dependency layer therefore stays cached when only application code changes. The measurement supports this dependency-layer ordering as a supporting build practice. The two numbered improvements above are non-root execution and health-based startup.
+
+- Each environment has **one** no-cache sample and three cached samples. The cached figure is a median, while the no-cache figure is a single run.
+- The cached builds used an unchanged source tree, so every layer was reused. This is the best case. A build after a code-only change also reruns the source copy steps.
+- Network speed to the Python package index affects the no-cache time. The two hosts also differ (Docker Desktop and a `t3.small`), so their ratios are not directly comparable.
+- All values are measured. No result was estimated.

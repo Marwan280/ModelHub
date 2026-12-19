@@ -19,7 +19,19 @@ flowchart LR
 | PostgreSQL startup guard and local B2 regression | **PASS.** Matching-marker acceptance and refusal on absent or mismatched storage. B2 remained healthy and returned HTTP 200. All 30 pytest tests passed against a disposable PostgreSQL database. [Local evidence](evidence/local-verification.txt) |
 | Docker measurement on EC2 | **Measured.** App build without cache took 13.124 s, compared to a warm median of 0.637 s. [Commands, conditions and results](docker-improvements.md) |
 
-Chrome rendered the actual EC2 response captures offline after fetching the pages from the EC2 host. [Project](screenshots/01-ec2-project.png) · [Tuned run](screenshots/02-ec2-tuned-run.png) · [Comparison after recreation](screenshots/03-ec2-comparison-after-recreation.png) · [Response and asset hashes](evidence/screenshot-provenance.txt)
+## T1 and T2 test records
+
+Date: December 19, 2026. Environment: `modelhub-ec2`, revision `3e739c3`, synthetic data only.
+
+| Test | Goal | Steps | Expected | Actual | Status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 Reachability | A user reaches the deployed EC2 app and completes a workflow. | Create a project, save a baseline and a tuned run through the HTTP forms, open both runs, and compare Accuracy. | Form posts return `303`, pages return `200`, and the comparison shows 82.0% and 91.0%. | Passed over HTTP on the EC2 host (`127.0.0.1:80`). The public address timed out from a workstation outside the approved `/32`. | **Partial.** External check pending from the approved source (C2). | [Workflow](evidence/ec2-persistence.txt), [ingress](evidence/ec2-deployment.txt) |
+| T2 Container cooperation | `app` and `db` cooperate over the Compose network, with status, logs and health checks shown. | Start with both Compose files, inspect health and ports, run Alembic through the app, and read the logs. | Both services `healthy`. Alembic at head. Only app port 80 published. | Both `healthy`. Alembic `4a1f02b3c710` (head). PostgreSQL 16.16. No db host port. Startup logs captured. | **Pass** | [Runtime](evidence/ec2-deployment.txt) |
+| T3 Container recreation (C4 part) | Saved records survive container recreation. | Restart the app, then `up --force-recreate` with SQL output before and after. | Same rows and IDs after new container IDs. | Byte-identical SQL output after both containers were recreated. | **Pass.** EC2 stop/start with C3 pending. | [Persistence](persistence-test.md) |
+
+## Screenshots
+
+Chrome rendered the actual EC2 response captures offline after fetching the pages from the EC2 host. [Project](screenshots/01-ec2-project.png) · [Tuned run](screenshots/02-ec2-tuned-run.png) · [Comparison after recreation](screenshots/03-ec2-comparison-after-recreation.png) · [Response and asset hashes](evidence/screenshot-provenance.txt). They show the EC2-generated pages but do not show a browser reaching the public EC2 address, so they are not T1 reachability evidence.
 
 [EC2 deployment and shutdown guide](deployment-guide.md) · [Team handoffs](handoff.md) · [B2 baseline](../../milestone-b/B2/README.md) · [C3 storage handoff](../C3/README.md)
 
