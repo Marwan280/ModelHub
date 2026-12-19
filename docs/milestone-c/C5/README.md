@@ -40,7 +40,7 @@ On December 19, 2026, account-matched CloudShell queries found:
 - The instance uses the modelhub-ec2 Compose project at /home/ubuntu/ModelHub-C4/compose.yaml and /home/ubuntu/ModelHub-C4/compose.ec2.yaml.
 - Post-recovery Docker health: app and PostgreSQL both healthy; local app HTTP status 200. PostgreSQL logs said it was ready to accept connections.
 
-The C4 README still contains only its scope outline. The deployment itself was inspected on the authorized EC2 host through SSM, so the host and Compose service names were verified independently of a C4 handoff document.
+The C4 README documents the deployment, persistence tests, and the remaining external reachability check. The live deployment was also inspected on the authorized EC2 host through SSM, which independently verified the host and Compose service names.
 
 ### Docker status and logs
 
