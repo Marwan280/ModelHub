@@ -1,0 +1,41 @@
+ModelHub C5 failure and recovery evidence
+Date: 2026-12-19 (UTC)
+Environment: authorized test deployment on the ModelHub EC2 host
+Scope: stopped and restarted only the application container. EC2 and PostgreSQL were not stopped.
+
+Failure/recovery command
+SSM command ID: 3d7cd953-1587-45ea-a1d2-e2a7fd500f53
+SSM status: Success; exit code 0
+Start: 2026-12-19T13:01:12.847Z
+End: 2026-12-19T13:01:30.847Z
+
+Actions and observations:
+1. Stopped only modelhub-ec2-app-1.
+2. Waited three seconds and requested the local app endpoint. The request failed as expected (curl status 000 / unreachable).
+3. Started modelhub-ec2-app-1 and waited for startup.
+4. Verified the stack: app and PostgreSQL containers were both healthy.
+5. A follow-up SSM health check (369a386c-cb26-4d8b-b8b6-f882d713b164) succeeded. At 2026-12-19T13:03:51Z, both containers reported healthy and the local HTTP endpoint returned status 200.
+6. A read-only Docker log query (57b1e04b-a256-4060-a8b1-376e2de1caa6) succeeded. App logs showed GET / responses with HTTP 200. PostgreSQL logs showed it was ready to accept connections.
+
+Post-recovery data checks:
+- The earlier read-only request for /experiments/sample-1 returned HTTP 404. That specific route had no pre-failure check, so the response does not establish that a record was lost.
+- In the repeat recovery check, the projects page showed 2 cards and the experiments page showed 2 links both before and after the app interruption.
+- The experiment-row ID hash matched before and after: f781d62ff7110736cb3ae624f27e6e1c6756e3860a2bbc852002503a369c1256.
+
+Repeat failure/recovery command
+SSM command ID: e1987da6-01a6-4c2f-b087-a7d3d9b4c3de
+SSM status: Success; exit code 0
+Start: 2026-12-19T13:28:11Z
+End: 2026-12-19T13:28:30Z
+
+Repeat check observations:
+1. Before interruption, app and PostgreSQL health were both healthy; project count was 2 and experiment-link count was 2.
+2. Stopped only modelhub-ec2-app-1. During the interruption, the local HTTP request returned status 000 as expected.
+3. Started the app container. PostgreSQL remained healthy; the app became healthy and the local endpoint returned HTTP 200.
+4. Project and run counts were unchanged. The experiment-row ID hash matched before and after the restart.
+
+Result:
+- Both app-only failure/recovery checks succeeded; the repeat check confirms the currently listed run IDs persisted across an app-container restart.
+- PostgreSQL stayed healthy during the repeat interruption, and the app endpoint recovered to HTTP 200.
+- The specific sample-1 route remains unverified because it returned 404 without a pre-check.
+- No EC2, database, volume, snapshot, or S3 resources were stopped or deleted.

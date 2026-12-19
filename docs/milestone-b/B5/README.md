@@ -189,3 +189,24 @@ A repeatable PowerShell verification script was prepared and passed syntax valid
 The initial AWS cost estimate, Learner Lab balance, and resource shutdown checklist were documented.
 
 This document records the B5 work completed within Milestone B.
+
+## Milestone C cost update
+
+The B5 checkpoint estimate of $15.90/month covers the EC2 instance and its 8 GiB root volume only. The [C5 estimate](../../milestone-c/C5/README.md#cost-estimate) carries the assumptions forward for the C3 10 GiB data volume and one in-use public IPv4 address. Under the documented 730-hour example, that changes the estimated base by $4.45/month ($0.80 for the data volume and $3.65 for the public IPv4 address), to $20.35/month before snapshots, S3 usage, requests, transfer, and CPU credits. The December 18 Learner Lab balance is historical dashboard evidence, not a current balance or billing invoice.
+
+## Live owner-account verification - December 19, 2026
+
+The authorized Marwan Learner Lab CloudShell session was checked with STS and matched the owner account before read-only resource queries. The account identifier is omitted here. The current evidence is in [the December 19 record](evidence/ec2-verification-2026-12-19.txt). The EC2 describe operation returned:
+
+| Field | Result |
+|---|---|
+| Instance ID | i-0b698b3dd4f5bb49d |
+| State | running |
+| Instance type | t3.small |
+| Availability Zone | us-east-1a |
+| Instance status | ok |
+| System status | ok |
+
+This was an equivalent manual AWS CLI verification in CloudShell. The contributor's local verify-ec2.ps1 was not run verbatim against the owner's session. The earlier December 18 EC2 evidence remains a separate historical record.
+
+The B5 estimate of $15.90/month covers the EC2 instance and 8 GiB root volume. C5 adds the documented 10 GiB data volume and in-use public IPv4 assumption, giving a $20.35/month base estimate. December 19 Cost Explorer showed $0.4634699439 USD for the entire Learner Lab account through December 19; this account-wide actual is not ModelHub-attributed billing.

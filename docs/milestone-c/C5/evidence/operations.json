@@ -1,0 +1,79 @@
+{
+  "VerifiedDateUtc": "2026-12-19",
+  "Region": "us-east-1",
+  "AccountCheck": "Matched the authorized Marwan Learner Lab account; identifier omitted from evidence.",
+  "Operations": [
+    {
+      "Name": "EC2 instance description",
+      "Status": "PASS",
+      "Result": {"InstanceId": "i-0b698b3dd4f5bb49d", "State": "running", "Type": "t3.small", "AZ": "us-east-1a"},
+      "Note": "Read-only AWS CLI query."
+    },
+    {
+      "Name": "EC2 status checks",
+      "Status": "PASS",
+      "Result": {"Instance": "ok", "System": "ok"},
+      "Note": "Both instance and system checks passed."
+    },
+    {
+      "Name": "CloudWatch CPU metrics",
+      "Status": "PASS",
+      "Result": {"WindowUtc": "2026-12-19 12:00-12:45", "PeriodSeconds": 300, "AverageCpuPercentRange": "approximately 4.7081-4.9530"},
+      "Note": "CPU metric datapoints were returned."
+    },
+    {
+      "Name": "S3 bucket versioning",
+      "Status": "PASS",
+      "Result": {"Bucket": "modelhub-c3-artifacts-7m4q2k", "Status": "Enabled"},
+      "Note": "Read-only S3 API query."
+    },
+    {
+      "Name": "S3 experiment object versions",
+      "Status": "PASS",
+      "Result": {
+        "Prefix": "experiments/",
+        "VersionCount": 4,
+        "Keys": ["experiments/", "experiments/results.json", "experiments/training.log"],
+        "OlderTrainingLogVersionPresent": true,
+        "DeleteMarkerCount": 0
+      },
+      "Note": "The listed versions include one older version of training.log."
+    }
+  ],
+  "AdditionalReadOnlyObservations": {
+    "CloudWatchMetricAlarms": 0,
+    "ModelHubCloudWatchLogGroup": "Not found; container logs were inspected through SSM instead.",
+    "RdsInstances": 0,
+    "Ebs": {
+      "RootVolume": "8 GiB gp3",
+      "DataVolume": "10 GiB gp3",
+      "Snapshot": "One completed 10 GiB volume snapshot was present."
+    }
+  },
+  "FailureRecovery": {
+    "CommandId": "e1987da6-01a6-4c2f-b087-a7d3d9b4c3de",
+    "Status": "Success",
+    "ResponseCode": 0,
+    "StartUtc": "2026-12-19T13:28:11Z",
+    "EndUtc": "2026-12-19T13:28:30Z",
+    "Before": {
+      "AppHealth": "healthy",
+      "DatabaseHealth": "healthy",
+      "ProjectCards": 2,
+      "ExperimentLinks": 2,
+      "ExperimentRowIdSha256": "f781d62ff7110736cb3ae624f27e6e1c6756e3860a2bbc852002503a369c1256"
+    },
+    "DuringOutageHttpStatus": "000",
+    "After": {
+      "AppHealth": "healthy",
+      "DatabaseHealth": "healthy",
+      "AppHttpStatus": 200,
+      "ProjectCards": 2,
+      "ExperimentLinks": 2,
+      "ExperimentRowIdSha256": "f781d62ff7110736cb3ae624f27e6e1c6756e3860a2bbc852002503a369c1256"
+    },
+    "ExperimentRowIdsUnchanged": true,
+    "Sample1Route": "404; no before-check exists, so no data-loss conclusion is supported."
+  },
+  "ScopeNote": "These are read-only observations from the shared Learner Lab account. The script scripts/verify-modelhub-ops.ps1 was prepared but not executed verbatim; equivalent AWS CLI queries were run in CloudShell."
+}
