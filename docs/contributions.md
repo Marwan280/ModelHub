@@ -9,9 +9,10 @@ Record individual contributions using dates and links to commits, pull requests,
 | 2026-12-18 | Ghada Hamdy | B4. Verified the EC2 workload role and documented the IAM matrix and storage plan. | [B4 evidence](milestone-b/B4/README.md) |
 | 2026-12-18 | Ahmed El Sayed | B5. Documented CLI identity and region, repeatable resource verification, and the initial lab cost estimate. The EC2 query used the project owner's account. | [B5 evidence](milestone-b/B5/README.md) |
 | 2026-12-18 | Ahmed Kamel | B6. Supplied the consolidated evidence index, risk register, and Codex-assisted local Compose and UI rehearsal package. | [B6 evidence and runbook](milestone-b/B6/README.md) |
+| 2026-12-19 (merge date) | Yehia Mohamed | B1. Added the architecture review, local demo scenario, risks and assumptions, owner handoffs, and status-labeled AWS architecture diagram. | [B1 review and handoff](milestone-b/B1/README.md), [architecture diagram](architecture/modelhub-aws-architecture.md), [PR #12](https://github.com/Marwan280/ModelHub/pull/12) |
 | 2026-12-19 | Bassem Ayman (`bassemelmaleh`) | C4. Deployed to the existing EC2 instance, verified the EBS-backed PostgreSQL bind mount and database user, tested container persistence, recorded timed builds, and prepared team handoff notes. | [C4 deployment and evidence](milestone-c/C4/README.md) |
 
-The work plan assigns **B1** to Yehia Mohamed. A dedicated, dated B1 deliverable is pending. [B6 gap register](milestone-b/B6/risks-and-gaps.md)
+The B1 row records the documentation merge date, not a new execution or AWS verification date. The B1 deliverable is available; actual team rehearsal attendance and sign-off remain pending in the [B6 gap register](milestone-b/B6/risks-and-gaps.md).
 
 ## AI assistance
 
@@ -24,3 +25,5 @@ For B3, Codex guided the AWS setup, assisted with SSH troubleshooting, captured 
 For C4, Codex used the authorized Learner Lab session to deploy and verify the EC2 stack, produced the Compose override and mount guard, ran the regression and timing checks, and rendered screenshots from verified EC2 HTTP captures. The [C4 index](milestone-c/C4/README.md) records the results and remaining verification. Claude reviewed the C4 documentation against the recorded evidence and the project requirements. It then added the fresh-clone commands, safe shutdown, EC2 troubleshooting, the storage comparison, the T1–T3 test records and the benchmark limitations. These additions do not change the code or the deployment, and they make no claim beyond the existing evidence.
 
 For B6, Codex reviewed the supplied snapshot and work plan, collected evidence, drafted the runbook and risk register, and executed the recorded local Docker and browser rehearsal for Ahmed Kamel. Team attendance and sign-off still require a recorded review. [B6 execution record](milestone-b/B6/README.md#current-execution-record)
+
+For this documentation cleanup, Codex linked the merged B1 delivery in the gap register and contribution log and corrected B5 text encoding. No test outcomes, costs, lab observations or team approvals were changed.

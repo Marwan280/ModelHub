@@ -1,7 +1,7 @@
-﻿# B5 â€“ AWS CLI Automation and Cost Verification
+# B5 – AWS CLI Automation and Cost Verification
 
 **Owner:** Ahmed
-**Milestone:** B â€“ B5
+**Milestone:** B – B5
 **Date:** December 18, 2026
 **AWS Region:** `us-east-1`
 
@@ -125,8 +125,8 @@ The estimate below assumes Linux/Unix On-Demand pricing in US East (N. Virginia)
 
 | Cost component | Calculation | Estimated cost |
 |---|---:|---:|
-| EC2 `t3.small` | 730 Ã— `$0.0209` | `$15.26/month` |
-| EBS `8 GiB gp3` | 8 Ã— `$0.08` | `$0.64/month` |
+| EC2 `t3.small` | 730 × `$0.0209` | `$15.26/month` |
+| EBS `8 GiB gp3` | 8 × `$0.08` | `$0.64/month` |
 | **Estimated total** | | **`$15.90/month`** |
 
 This is an initial estimate, not an actual AWS invoice. It excludes data transfer, public IPv4 charges, snapshots, additional EBS performance, taxes, and possible T3 Unlimited CPU credit charges.
@@ -165,7 +165,7 @@ After the B tests and agreed demonstration:
 | AWS CLI configuration | Completed |
 | Identity verification | Completed |
 | Region verification | Completed |
-| EC2 read-only evidence | Completed â€“ owner account |
+| EC2 read-only evidence | Completed – owner account |
 | Repeatable PowerShell script | Created |
 | PowerShell syntax validation | Passed |
 | Initial cost assumptions | Documented |
