@@ -1,0 +1,21 @@
+B5 - Current EC2 Read-Only Verification Evidence
+Date: December 19, 2026
+Execution surface: AWS CloudShell, us-east-1
+Identity: STS identity matched the authorized Marwan Learner Lab account; account identifier omitted here.
+Method: equivalent manual AWS CLI read-only queries. The local PowerShell script was not run verbatim.
+
+EC2 describe-instances result:
+| Field | Result |
+|---|---|
+| Instance ID | i-0b698b3dd4f5bb49d |
+| State | running |
+| Instance type | t3.small |
+| Availability Zone | us-east-1a |
+
+EC2 describe-instance-status result:
+| Check | Result |
+|---|---|
+| Instance status | ok |
+| System status | ok |
+
+No AWS resources were modified by these read-only checks. The December 18 evidence file remains the historical output shared by Marwan.
