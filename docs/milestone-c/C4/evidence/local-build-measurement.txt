@@ -1,0 +1,10 @@
+Local Docker build comparison | 2026-12-19T12:35:08.3339086+02:00
+Git revision: 3e739c35a0ed0aef0b84a1c8b6fd09b7c0a3609b
+Docker 29.10.1, Docker Compose version v5.8.1
+Base image: python@sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b
+Pre-pulled the base image. Build app only, same revision, Dockerfile and daemon. No stack startup.
+docker compose --progress plain -p modelhub-c4-benchmark -f compose.yaml build --no-cache app -> 15.775 s
+docker compose --progress plain -p modelhub-c4-benchmark -f compose.yaml build app (warm 1) -> 1.002 s
+docker compose --progress plain -p modelhub-c4-benchmark -f compose.yaml build app (warm 2) -> 1.150 s
+docker compose --progress plain -p modelhub-c4-benchmark -f compose.yaml build app (warm 3) -> 1.168 s
+Warm median: 1.150 s; no-cache/warm median: 13.71x

@@ -1,0 +1,23 @@
+Local verification: 2026-12-19T12:33:58.5501688+02:00
+Deployment code revision: 3e739c35a0ed0aef0b84a1c8b6fd09b7c0a3609b
+Docker engine 29.10.1, Docker Compose version v5.8.1
+uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)
+
+Container restart guard, missing EBS marker: expected exit 1
+Expected ModelHub EBS filesystem is unavailable; refusing to start PostgreSQL.
+matching-marker -> expected exit 0
+wrong-marker -> expected exit 1
+wrong-device -> expected exit 1
+Isolated Alpine image fixtures confirmed same-device acceptance and wrong marker/device refusal.
+
+Existing B2 service=app health=healthy
+Existing B2 service=db health=healthy
+Existing B2 GET / -> 200
+Test PostgreSQL health=healthy; published ports={}; tmpfs={"/var/lib/postgresql/data":""}
+..............................                                           [100%]
+30 passed in 2.84s
+pytest exit code=0
+
+A fresh local clone fetched the two published prerequisites and reconstructed the exact
+3e739c35 deployment revision using the Git bundle. The local bundle contains the merge
+commit. These checks ran on Docker Desktop and do not establish EC2 deployment or EBS persistence.

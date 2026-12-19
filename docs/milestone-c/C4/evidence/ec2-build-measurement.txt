@@ -1,0 +1,15 @@
+EC2 Docker build comparison | 2026-12-19
+Host: modelhub-ec2, t3.small, Ubuntu 24.04 LTS, Docker 29.1.3, Compose 2.40.3
+Revision: 3e739c35a0ed0aef0b84a1c8b6fd09b7c0a3609b
+Python base pre-pulled before measurement:
+python@sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b
+Measurement: elapsed milliseconds computed from date +%s%N immediately before and after each build.
+Command for no-cache: docker compose --progress plain -f compose.yaml -f compose.ec2.yaml build --no-cache app
+Command for warm runs: docker compose --progress plain -f compose.yaml -f compose.ec2.yaml build app
+
+C4_BUILD no-cache 13124 ms
+C4_BUILD cache-1 613 ms
+C4_BUILD cache-2 637 ms
+C4_BUILD cache-3 643 ms
+Warm median: 637 ms
+No-cache / warm median: 20.60x
