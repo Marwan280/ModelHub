@@ -1,0 +1,56 @@
+ModelHub C3 EBS verification
+Owner: Ghada Hamdy
+Date: 2026-12-18 (Cairo)
+Instance: modelhub-ec2 (i-0b698b3dd4f5bb49d), us-east-1a
+Data volume: vol-0b1fa1e0d08a2b20a
+
+Selected excerpts from the Ubuntu SSH session
+
+1. Disk identification
+
+$ lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,MOUNTPOINTS,SERIAL
+NAME         PATH             SIZE TYPE FSTYPE   MOUNTPOINTS   SERIAL
+nvme0n1      /dev/nvme0n1       8G disk                       vol0195317e8f2bcef71
+nvme0n1p1    /dev/nvme0n1p1     7G part ext4     /
+nvme1n1      /dev/nvme1n1      10G disk                       vol0b1fa1e0d08a2b20a
+
+$ sudo file -s /dev/nvme1n1
+/dev/nvme1n1: data
+
+2. Filesystem creation
+
+mke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 2621440 4k blocks and 655360 inodes
+Filesystem UUID: f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+3. Mount verification
+
+$ lsblk -f /dev/nvme1n1
+NAME    FSTYPE FSVER LABEL         UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+nvme1n1 ext4   1.0   modelhub-data f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9    9.2G     0% /mnt/modelhub-data
+
+$ df -h /mnt/modelhub-data
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1    9.8G   24K  9.3G   1% /mnt/modelhub-data
+
+4. Startup mount configuration
+
+UUID=f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9 /mnt/modelhub-data ext4 defaults,nofail 0 2
+
+$ sudo systemctl daemon-reload && sudo findmnt --verify --verbose
+/mnt/modelhub-data
+   [ ] target exists
+   [ ] userspace options: nofail
+   [ ] UUID=f2b8ac4b-81cc-4cb9-ae0f-7580ee2bb1e9 translated to /dev/nvme1n1
+   [ ] source /dev/nvme1n1 exists
+   [ ] FS type is ext4
+Success, no errors or warnings detected
+
+5. PostgreSQL directory preparation
+
+$ sudo ls -ld /mnt/modelhub-data/postgres
+drwxr-xr-x 2 root root 4096 Dec 18 19:43 /mnt/modelhub-data/postgres
