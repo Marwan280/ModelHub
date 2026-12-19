@@ -17,6 +17,7 @@ flowchart LR
 | EBS and container persistence | **PASS.** `/mnt/modelhub-data/postgres` binds to `/var/lib/postgresql/data`. The same project, run IDs and metric values remained after an app restart and full Compose recreation. [Persistence test](persistence-test.md) |
 | T1 application workflow | **PASS from the EC2 host over HTTP.** Created, retrieved and compared two synthetic runs. **External HTTP remains unverified** from an approved client source. Port 80 timed out from the verification workstation, and the existing rule is scoped to one `/32`. [Application workflow output](evidence/ec2-persistence.txt) |
 | PostgreSQL startup guard and local B2 regression | **PASS.** Matching-marker acceptance and refusal on absent or mismatched storage. B2 remained healthy and returned HTTP 200. All 30 pytest tests passed against a disposable PostgreSQL database. [Local evidence](evidence/local-verification.txt) |
+| S3 access from C3 | **Not used by this app version.** The deployed revision has no S3 client, and the Artifacts page states that storage integration is planned. The container therefore receives no bucket name or AWS credentials. Ghada demonstrated the private, versioned bucket through the EC2 workload role in C3. [C3 S3 evidence](../C3/README.md) |
 | Docker measurement on EC2 | **Measured.** App build without cache took 13.124 s, compared to a warm median of 0.637 s. [Commands, conditions and results](docker-improvements.md) |
 
 ## T1 and T2 test records
