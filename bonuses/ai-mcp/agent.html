@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>ModelHub Agent</title><style>
+:root {font-family:system-ui,sans-serif;color:#202436;background:#f5f3f7}
+main {max-width:640px;margin:8vh auto;padding:2rem;background:white;border-radius:1rem}
+label {display:block;margin:1rem 0 .35rem} textarea,input[type=password] {box-sizing:border-box;width:100%;font:inherit;padding:.65rem}
+button {margin-top:1rem;background:#732141;color:white;border:0;padding:.7rem 1.25rem;border-radius:.4rem;font:inherit}
+pre {white-space:pre-wrap;overflow-wrap:anywhere} h1 {margin-top:0}
+</style></head><body><main>
+<h1>ModelHub Agent</h1>
+<p>Find projects, inspect saved experiment metrics, and record a new run.</p>
+<form>
+<label for="token">MCP access token</label><input id="token" type="password" autocomplete="off" required>
+<label for="prompt">Task</label><textarea id="prompt" rows="4" maxlength="1600" required></textarea>
+<label><input id="write" type="checkbox"> Allow one new run for this request</label>
+<button>Run task</button>
+</form>
+<h2>Result</h2><pre id="answer" aria-live="polite"></pre>
+<h2>Tool calls</h2><ol id="trace"></ol>
+<script>
+const form = document.querySelector('form');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const answer = document.querySelector('#answer');
+  const trace = document.querySelector('#trace');
+  const button = form.querySelector('button');
+  button.disabled = true;
+  answer.textContent = 'Working…';
+  trace.replaceChildren();
+  try {
+    const response = await fetch('/agent', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + document.querySelector('#token').value.trim()},
+      body: JSON.stringify({prompt: document.querySelector('#prompt').value, allow_write: document.querySelector('#write').checked})
+    });
+    const result = await response.json();
+    answer.textContent = response.ok ? result.answer : (result.error || (typeof result.detail === 'string' ? result.detail : 'Request rejected.'));
+    for (const step of result.trace || []) {
+      const row = document.createElement('li');
+      row.textContent = step.tool + ' — ' + step.status;
+      trace.append(row);
+    }
+  } catch {
+    answer.textContent = 'Could not reach ModelHub. Please retry.';
+  } finally {
+    document.querySelector('#write').checked = false;
+    button.disabled = false;
+  }
+});
+</script></main></body></html>
