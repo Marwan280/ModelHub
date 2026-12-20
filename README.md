@@ -89,3 +89,7 @@ The app applies Alembic migrations at startup. PostgreSQL is reachable by the Fl
 - [Milestone B evidence](docs/milestone-b/README.md) for screenshots, PostgreSQL checks, and the Compose persistence test.
 
 [GitHub Actions](https://github.com/Marwan280/ModelHub/actions) runs the PostgreSQL integration suite and checks that a record remains available after the Compose services are recreated.
+
+## AI Agent and MCP bonus
+
+See the [ModelHub AI Agent and MCP bonus](bonuses/ai-mcp/README.md) for architecture, deployment and demo instructions.
